@@ -1,8 +1,0 @@
-.login {
-  display: flex;
-  flex-direction: column;
-  gap: 16px;
-
-  &__field { display: flex; flex-direction: column; gap: 6px; font-weight: 600; }
-  &__error { color: var(--p-red-500); font-weight: 400; }
-}

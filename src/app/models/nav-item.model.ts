@@ -1,5 +1,7 @@
+import type { TranslationKey } from './language.model';
+
 export interface NavItem {
-  label: string;
+  label: TranslationKey;
   icon: string;
   route: string;
   /** Only show when the user has one of these roles. Empty = everyone. */

@@ -1,5 +1,5 @@
-<app-page-header title="Settings" subtitle="Application preferences" />
+<app-page-header [title]="t().navSettings" [subtitle]="t().settingsSubtitle" />
 <label class="setting">
   <p-toggleswitch [ngModel]="layout.darkMode()" (ngModelChange)="layout.darkMode.set($event)" />
-  Dark mode
+  {{ t().darkMode }}
 </label>

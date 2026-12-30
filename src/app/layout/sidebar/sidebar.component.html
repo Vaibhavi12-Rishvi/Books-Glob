@@ -6,7 +6,7 @@
       <a class="sidebar__link" [routerLink]="item.route" routerLinkActive="sidebar__link--active"
          (click)="layout.mobileMenuOpen.set(false)">
         <i [class]="item.icon"></i>
-        @if (!layout.sidebarCollapsed()) { <span>{{ item.label }}</span> }
+        @if (!layout.sidebarCollapsed()) { <span>{{ t()[item.label] }}</span> }
       </a>
     }
   </nav>

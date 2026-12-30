@@ -6,7 +6,8 @@ export interface User {
 }
 
 export interface LoginRequest {
-  email: string;
+  /** Email address or 10-digit mobile number. */
+  identifier: string;
   password: string;
 }
 

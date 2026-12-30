@@ -7,6 +7,7 @@ describe('ConfirmService', () => {
   let last: Confirmation;
 
   beforeEach(() => {
+    localStorage.setItem('app_language', 'en');
     const confirmation = { confirm: (c: Confirmation) => (last = c) };
     TestBed.configureTestingModule({ providers: [{ provide: ConfirmationService, useValue: confirmation }] });
     service = TestBed.inject(ConfirmService);

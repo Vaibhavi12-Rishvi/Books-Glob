@@ -1,4 +1,5 @@
-import { Component, input } from '@angular/core';
+import { Component, inject, input } from '@angular/core';
+import { LanguageService } from '../../../core/services/language.service';
 
 @Component({
   selector: 'app-empty-state',
@@ -7,5 +8,7 @@ import { Component, input } from '@angular/core';
 })
 export class EmptyStateComponent {
   readonly icon = input('pi pi-inbox');
-  readonly message = input('Nothing to show yet.');
+  readonly t = inject(LanguageService).t;
+  /** Leave empty for the translated default. */
+  readonly message = input('');
 }

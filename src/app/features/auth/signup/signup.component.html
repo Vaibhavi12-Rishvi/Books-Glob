@@ -1,0 +1,104 @@
+<form class="bb-form" [formGroup]="form" (ngSubmit)="submit()" novalidate>
+  <h2 class="bb-form__title">{{ t().signupTitle }}</h2>
+
+  <div class="bb-form__field">
+    <label class="bb-form__label" for="fullName">{{ t().fullName }}</label>
+    <input pInputText id="fullName" type="text" formControlName="fullName" autocomplete="name" />
+    @if (invalid('fullName')) {
+      <small class="bb-form__error" role="alert">{{ t().errRequired }}</small>
+    }
+  </div>
+
+  <div class="bb-form__field">
+    <label class="bb-form__label" for="signup-mobile">{{ t().mobile }}</label>
+    <input pInputText id="signup-mobile" type="tel" inputmode="tel" formControlName="mobile" autocomplete="tel" />
+    @if (invalid('mobile')) {
+      <small class="bb-form__error" role="alert">{{ form.controls.mobile.hasError('required') ? t().errRequired : t().errMobile }}</small>
+    }
+  </div>
+
+  <div class="bb-form__field">
+    <label class="bb-form__label" for="signup-email">{{ t().email }}</label>
+    <input pInputText id="signup-email" type="email" formControlName="email" autocomplete="email" />
+    @if (invalid('email')) {
+      <small class="bb-form__error" role="alert">{{ form.controls.email.hasError('required') ? t().errRequired : t().errEmail }}</small>
+    }
+  </div>
+
+  <div class="bb-form__field">
+    <label class="bb-form__label" for="signup-password">{{ t().password }}</label>
+    <p-password inputId="signup-password" formControlName="password" autocomplete="new-password" [feedback]="false" [toggleMask]="true" [fluid]="true" />
+    @if (invalid('password')) {
+      <small class="bb-form__error" role="alert">{{ t().errPassword }}</small>
+    } @else {
+      <small>{{ t().passwordHint }}</small>
+    }
+  </div>
+
+  <div class="bb-form__field">
+    <label class="bb-form__label" for="confirmPassword">{{ t().confirmPassword }}</label>
+    <p-password inputId="confirmPassword" formControlName="confirmPassword" autocomplete="new-password" [feedback]="false" [toggleMask]="true" [fluid]="true" />
+    @if (form.controls.confirmPassword.touched && (form.controls.confirmPassword.invalid || form.hasError('mismatch'))) {
+      <small class="bb-form__error" role="alert">{{ form.controls.confirmPassword.invalid ? t().errRequired : t().errMatch }}</small>
+    }
+  </div>
+
+  <div class="bb-form__field">
+    <label class="bb-form__label" for="address">{{ t().address }}</label>
+    <textarea pTextarea id="address" rows="3" formControlName="address" autocomplete="street-address"></textarea>
+    @if (invalid('address')) {
+      <small class="bb-form__error" role="alert">{{ t().errRequired }}</small>
+    }
+  </div>
+
+  <fieldset class="signup__group">
+    <legend class="bb-form__label">{{ t().preferredLanguage }}</legend>
+    <div class="signup__choices">
+      <label class="bb-form__choice signup__choice"><input type="radio" formControlName="preferredLanguage" value="gu" /><span lang="gu">ગુજરાતી</span></label>
+      <label class="bb-form__choice signup__choice"><input type="radio" formControlName="preferredLanguage" value="en" /><span lang="en">English</span></label>
+    </div>
+  </fieldset>
+
+  <fieldset class="signup__group">
+    <legend class="bb-form__label">{{ t().intentQuestion }}</legend>
+    <div class="signup__choices">
+      @for (option of intents(); track option.value) {
+        <label class="bb-form__choice signup__choice">
+          <input type="radio" formControlName="intent" [value]="option.value" />
+          <i [class]="option.icon" aria-hidden="true"></i>
+          <span>{{ option.label }}</span>
+        </label>
+      }
+    </div>
+    @if (invalid('intent')) {
+      <small class="bb-form__error" role="alert">{{ t().errIntent }}</small>
+    }
+  </fieldset>
+
+  <div class="bb-form__field">
+    <div class="signup__terms">
+      <label class="bb-form__check"><input type="checkbox" formControlName="acceptTerms" /><span>{{ t().agreePrefix }}</span></label>
+      <button type="button" class="bb-form__link" (click)="legal.set('terms')">{{ t().terms }}</button>
+      <span>{{ t().and }}</span>
+      <button type="button" class="bb-form__link" (click)="legal.set('privacy')">{{ t().privacy }}</button>
+    </div>
+    @if (invalid('acceptTerms')) {
+      <small class="bb-form__error" role="alert">{{ t().errTerms }}</small>
+    }
+  </div>
+
+  <p-button type="submit" [label]="t().createAccount" [loading]="submitting()" [fluid]="true" />
+  <a class="bb-form__link" routerLink="/login">{{ t().haveAccount }}</a>
+</form>
+
+<p-dialog
+  styleClass="signup__dialog"
+  [header]="legal() === 'privacy' ? t().privacy : t().terms"
+  [visible]="!!legal()"
+  [modal]="true"
+  [dismissableMask]="true"
+  [draggable]="false"
+  (onHide)="legal.set(null)"
+>
+  <p>{{ t().legalPending }}</p>
+</p-dialog>

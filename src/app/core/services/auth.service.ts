@@ -19,15 +19,15 @@ export class AuthService {
   readonly user = signal<User | null>(this.storage.getJson<User>(STORAGE_KEYS.USER));
   readonly isAuthenticated = computed(() => !!this.token());
 
-  login(body: LoginRequest): Observable<LoginResponse> {
+  login(body: LoginRequest, remember = true, path: string = API.auth.login): Observable<LoginResponse> {
     return this.http
-      .post<LoginResponse>(this.api.url + API.auth.login, body)
-      .pipe(tap((res) => this.setSession(res.accessToken, res.user)));
+      .post<LoginResponse>(this.api.url + path, body)
+      .pipe(tap((res) => this.setSession(res.accessToken, res.user, remember)));
   }
 
-  setSession(token: string, user: User): void {
-    this.storage.set(STORAGE_KEYS.TOKEN, token);
-    this.storage.setJson(STORAGE_KEYS.USER, user);
+  setSession(token: string, user: User, remember = true): void {
+    this.storage.set(STORAGE_KEYS.TOKEN, token, remember);
+    this.storage.setJson(STORAGE_KEYS.USER, user, remember);
     this.token.set(token);
     this.user.set(user);
   }

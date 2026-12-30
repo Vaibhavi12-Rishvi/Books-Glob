@@ -15,6 +15,7 @@ describe('PostsStore (ListStore behaviour)', () => {
   let notify: { deleted: ReturnType<typeof vi.fn> };
 
   beforeEach(() => {
+    localStorage.setItem('app_language', 'en');
     api = {
       list: vi.fn().mockReturnValue(of({ items: [post(1), post(2)], total: 25, page: 1, pageSize: 10 })),
       remove: vi.fn().mockReturnValue(of({})),
