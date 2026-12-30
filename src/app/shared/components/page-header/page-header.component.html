@@ -1,0 +1,9 @@
+<div class="ph">
+  <div>
+    <h2 class="ph__title">{{ title() }}</h2>
+    @if (subtitle()) {
+      <p class="ph__sub">{{ subtitle() }}</p>
+    }
+  </div>
+  <div class="ph__actions"><ng-content /></div>
+</div>

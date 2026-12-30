@@ -1,0 +1,7 @@
+.auth {
+  min-height: 100vh; display: grid; place-items: center; padding: 16px; background: var(--p-surface-100);
+  &__card { width: 100%; max-width: 400px; padding: 32px; border-radius: 12px; background: var(--p-surface-0); box-shadow: 0 4px 24px rgb(0 0 0 / 8%); }
+  &__brand { margin: 0 0 24px; font-size: 1.5rem; text-align: center; }
+}
+:host-context(.app-dark) .auth { background: var(--p-surface-900); }
+:host-context(.app-dark) .auth__card { background: var(--p-surface-800); }

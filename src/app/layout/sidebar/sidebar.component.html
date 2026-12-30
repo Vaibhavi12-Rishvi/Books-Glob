@@ -1,0 +1,13 @@
+<aside class="sidebar" [class.sidebar--collapsed]="layout.sidebarCollapsed()"
+       [class.sidebar--open]="layout.mobileMenuOpen()">
+  <div class="sidebar__brand">{{ layout.sidebarCollapsed() ? appName.charAt(0) : appName }}</div>
+  <nav>
+    @for (item of items(); track item.route) {
+      <a class="sidebar__link" [routerLink]="item.route" routerLinkActive="sidebar__link--active"
+         (click)="layout.mobileMenuOpen.set(false)">
+        <i [class]="item.icon"></i>
+        @if (!layout.sidebarCollapsed()) { <span>{{ item.label }}</span> }
+      </a>
+    }
+  </nav>
+</aside>

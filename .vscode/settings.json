@@ -1,0 +1,6 @@
+{
+    "sonarlint.connectedMode.project": {
+        "connectionId": "https-sonar-rishvi-app-",
+        "projectKey": "hyperstock-client-v2-dev"
+    }
+}

@@ -1,0 +1,13 @@
+<header class="topbar">
+  <p-button icon="pi pi-bars" [text]="true" severity="secondary" aria-label="Toggle menu" (onClick)="toggleMenu()" />
+  <span class="topbar__spacer"></span>
+  <p-button
+    [icon]="layout.darkMode() ? 'pi pi-sun' : 'pi pi-moon'"
+    [text]="true"
+    severity="secondary"
+    aria-label="Toggle theme"
+    (onClick)="layout.toggleDark()"
+  />
+  <span class="topbar__user">{{ auth.user()?.name }}</span>
+  <p-button icon="pi pi-sign-out" [text]="true" severity="secondary" aria-label="Sign out" (onClick)="auth.logout()" />
+</header>

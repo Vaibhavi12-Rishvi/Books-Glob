@@ -1,0 +1,20 @@
+<form class="login" [formGroup]="form" (ngSubmit)="submit()" novalidate>
+  <label class="login__field">
+    <span>Email</span>
+    <input pInputText type="email" formControlName="email" autocomplete="username" />
+    @if (form.controls.email.touched && form.controls.email.invalid) {
+      <small class="login__error">Enter a valid email.</small>
+    }
+  </label>
+
+  <label class="login__field">
+    <span>Password</span>
+    <p-password formControlName="password" [feedback]="false" [toggleMask]="true" [fluid]="true"
+                autocomplete="current-password" />
+    @if (form.controls.password.touched && form.controls.password.invalid) {
+      <small class="login__error">Password is required.</small>
+    }
+  </label>
+
+  <p-button type="submit" label="Sign in" [loading]="submitting()" [fluid]="true" />
+</form>

@@ -1,0 +1,5 @@
+<app-page-header title="Settings" subtitle="Application preferences" />
+<label class="setting">
+  <p-toggleswitch [ngModel]="layout.darkMode()" (ngModelChange)="layout.darkMode.set($event)" />
+  Dark mode
+</label>

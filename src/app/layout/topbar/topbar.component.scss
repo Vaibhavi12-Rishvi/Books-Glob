@@ -1,0 +1,7 @@
+.topbar {
+  display: flex; align-items: center; gap: 8px; height: var(--topbar-height); padding: 0 16px;
+  border-bottom: 1px solid var(--p-surface-200); background: var(--p-surface-0);
+  &__spacer { flex: 1; }
+  &__user { font-weight: 600; }
+}
+:host-context(.app-dark) .topbar { background: var(--p-surface-900); border-color: var(--p-surface-700); }
