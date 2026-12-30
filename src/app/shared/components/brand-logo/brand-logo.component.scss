@@ -1,0 +1,12 @@
+.logo { display: inline-flex; align-items: center; gap: 12px; }
+.logo__mark { width: 46px; height: 46px; }
+.logo__tile { fill: var(--bb-forest); }
+.logo__pages { fill: var(--bb-cream); }
+.logo__dot { fill: var(--bb-gold); }
+.logo__name { font-family: var(--bb-font-heading); font-size: 1.6rem; font-weight: 800; color: var(--bb-forest); }
+
+@media (max-width: 425px) {
+  .logo { gap: 6px; }
+  .logo__mark { width: 32px; height: 32px; }
+  .logo__name { font-size: 1.1rem; }
+}

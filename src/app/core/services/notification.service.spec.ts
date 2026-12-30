@@ -7,6 +7,7 @@ describe('NotificationService', () => {
   let add: ReturnType<typeof vi.fn>;
 
   beforeEach(() => {
+    localStorage.setItem('app_language', 'en');
     add = vi.fn();
     TestBed.configureTestingModule({ providers: [{ provide: MessageService, useValue: { add } }] });
     service = TestBed.inject(NotificationService);

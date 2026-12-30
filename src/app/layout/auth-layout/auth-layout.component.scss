@@ -1,7 +1,94 @@
+@use '../../../styles/breakpoints' as bp;
+
 .auth {
-  min-height: 100vh; display: grid; place-items: center; padding: 16px; background: var(--p-surface-100);
-  &__card { width: 100%; max-width: 400px; padding: 32px; border-radius: 12px; background: var(--p-surface-0); box-shadow: 0 4px 24px rgb(0 0 0 / 8%); }
-  &__brand { margin: 0 0 24px; font-size: 1.5rem; text-align: center; }
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  grid-template-rows: var(--auth-bar-h) 1fr;
+  min-height: 100dvh;
+  --auth-bar-h: 68px;
+  background: var(--bb-white);
+  color: var(--bb-charcoal);
+  font-family: var(--bb-font-body);
+  font-size: 1rem;
+
+  &__bar {
+    position: sticky;
+    top: 0;
+    z-index: 10;
+    grid-column: 1 / -1;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    padding: 0 clamp(12px, 3vw, 40px);
+    border-bottom: 1px solid color-mix(in srgb, var(--bb-sage) 45%, transparent);
+    background: var(--bb-white);
+    view-transition-name: bb-bar;
+  }
+
+  &__showcase {
+    position: sticky;
+    top: var(--auth-bar-h);
+    height: calc(100dvh - var(--auth-bar-h));
+    overflow-y: auto;
+    background: linear-gradient(160deg, var(--bb-cream), color-mix(in srgb, var(--bb-sage) 45%, var(--bb-cream)));
+    view-transition-name: bb-showcase;
+  }
+
+  &__main { display: flex; padding: clamp(16px, 4vw, 48px); }
+
+  &__card {
+    width: 100%;
+    max-width: 500px;
+    margin: auto;
+    padding: clamp(20px, 3vw, 40px);
+    border: 1px solid color-mix(in srgb, var(--bb-sage) 45%, transparent);
+    border-radius: 28px;
+    background: var(--bb-white);
+    box-shadow: 0 24px 60px color-mix(in srgb, var(--bb-forest) 12%, transparent);
+  }
+  /* Two identical animations with different names: switching language restarts the fade. */
+  &__card--gu > * { animation: fade-gu 0.45s ease; }
+  &__card--en > * { animation: fade-en 0.45s ease; }
+
+  &__header { margin: 0 0 20px; }
+  &__title { margin: 0; font-family: var(--bb-font-heading); font-size: clamp(1.45rem, 2vw, 1.75rem); line-height: 1.35; text-wrap: balance; color: var(--bb-forest); }
+  &__subtitle { margin: 6px 0 0; }
+
+  &__tabs { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; margin-bottom: 24px; padding: 6px; border-radius: 18px; background: var(--bb-cream); }
+  &__tab {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    min-height: 46px;
+    border-radius: 14px;
+    color: var(--bb-charcoal);
+    font-weight: 600;
+    text-align: center;
+    text-decoration: none;
+    transition: background-color 0.25s, color 0.25s;
+  }
+  &__tab--active { background: var(--bb-forest); color: var(--bb-white); }
 }
-:host-context(.app-dark) .auth { background: var(--p-surface-900); }
-:host-context(.app-dark) .auth__card { background: var(--p-surface-800); }
+
+/* Short laptop screens: keep the sign-in button above the fold. */
+@media (min-width: bp.$bp-lg) and (max-height: 820px) {
+  .auth__main { padding-block: 16px; }
+  .auth__card { padding-block: 20px; }
+  .auth__header { margin: 0 0 12px; }
+  .auth__tabs { margin-bottom: 16px; }
+}
+
+@keyframes fade-gu { from { opacity: 0.2; } }
+@keyframes fade-en { from { opacity: 0.2; } }
+
+@include bp.respond-down(bp.$bp-lg - 1px) {
+  .auth { grid-template-columns: minmax(0, 1fr); align-content: start; }
+  .auth__showcase { position: static; height: auto; }
+}
+
+@include bp.respond-down(bp.$bp-sm-lg) {
+  .auth__main { padding: 0; }
+  .auth__card { border: 0; border-radius: 0; box-shadow: none; }
+}

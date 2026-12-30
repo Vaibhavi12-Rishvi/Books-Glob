@@ -12,14 +12,22 @@ describe('Login', () => {
     });
   });
 
+  const create = () => TestBed.createComponent(LoginComponent).componentInstance;
+
   it('is invalid when empty', () => {
-    const cmp = TestBed.createComponent(LoginComponent).componentInstance;
-    expect(cmp.form.invalid).toBe(true);
+    expect(create().form.invalid).toBe(true);
   });
 
-  it('is valid with email and password', () => {
-    const cmp = TestBed.createComponent(LoginComponent).componentInstance;
-    cmp.form.setValue({ email: 'a@b.com', password: 'x' });
+  it('accepts a mobile number as the identifier', () => {
+    const cmp = create();
+    cmp.form.patchValue({ identifier: '9876543210', password: 'x' });
     expect(cmp.form.valid).toBe(true);
+  });
+
+  it('does not show the OTP step for an invalid number', () => {
+    const cmp = create();
+    cmp.switchMethod('otp');
+    cmp.sendOtp();
+    expect(cmp.otpSent()).toBe(false);
   });
 });

@@ -1,0 +1,14 @@
+.admin {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 18px;
+  border-radius: 18px;
+  border-bottom: 4px solid var(--bb-gold);
+  background: var(--bb-forest-deep);
+  color: var(--bb-cream);
+
+  &__icon { font-size: 2rem; color: var(--bb-gold); }
+  &__title { margin: 0; font-family: var(--bb-font-heading); font-size: 1.3rem; }
+  &__hint { margin: 4px 0 0; font-size: 0.92rem; }
+}

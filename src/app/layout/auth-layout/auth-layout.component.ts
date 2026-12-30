@@ -1,13 +1,17 @@
-import { Component } from '@angular/core';
-import { RouterOutlet } from '@angular/router';
-import { environment } from '../../../environments/environment';
+import { Component, inject } from '@angular/core';
+import { RouterLink, RouterLinkActive, RouterOutlet } from '@angular/router';
+import { LanguageService } from '../../core/services/language.service';
+import { BrandLogoComponent } from '../../shared/components/brand-logo/brand-logo.component';
+import { LanguageSwitcherComponent } from '../../shared/components/language-switcher/language-switcher.component';
+import { BrandShowcaseComponent } from './brand-showcase/brand-showcase.component';
 
 @Component({
   selector: 'app-auth-layout',
-  imports: [RouterOutlet],
+  imports: [RouterOutlet, RouterLink, RouterLinkActive, BrandShowcaseComponent, BrandLogoComponent, LanguageSwitcherComponent],
   templateUrl: './auth-layout.component.html',
   styleUrl: './auth-layout.component.scss',
 })
 export class AuthLayoutComponent {
-  readonly appName = environment.appName;
+  readonly i18n = inject(LanguageService);
+  readonly t = this.i18n.t;
 }

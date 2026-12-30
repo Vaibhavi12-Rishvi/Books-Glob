@@ -1,2 +1,2 @@
-<app-page-header title="Dashboard" [subtitle]="'Welcome back, ' + (auth.user()?.name ?? '')" />
-<p>Replace this page with your project dashboard.</p>
+<app-page-header [title]="t().navDashboard" [subtitle]="t().welcomeBack + ' ' + (auth.user()?.name ?? '')" />
+<p>{{ t().dashboardText }}</p>

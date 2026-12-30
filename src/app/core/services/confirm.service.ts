@@ -1,5 +1,6 @@
 import { Injectable, inject } from '@angular/core';
 import { ConfirmationService } from 'primeng/api';
+import { LanguageService } from './language.service';
 import { ConfirmOptions } from '../../models/confirm-options.model';
 
 /**
@@ -9,14 +10,16 @@ import { ConfirmOptions } from '../../models/confirm-options.model';
 @Injectable({ providedIn: 'root' })
 export class ConfirmService {
   private readonly confirmation = inject(ConfirmationService);
+  private readonly i18n = inject(LanguageService);
 
   /** Delete confirmation: `if (await confirm.delete('post "Hello"')) { ... }` */
-  delete(itemName = 'this item'): Promise<boolean> {
+  delete(itemName = this.i18n.t().thisItem): Promise<boolean> {
+    const t = this.i18n.t();
     return this.ask({
-      header: 'Delete confirmation',
-      message: `Are you sure you want to delete ${itemName}? This cannot be undone.`,
+      header: t.confirmDeleteTitle,
+      message: t.confirmDeleteMessage.replace('{item}', () => itemName),
       icon: 'pi pi-exclamation-triangle',
-      acceptLabel: 'Delete',
+      acceptLabel: t.delete,
       danger: true,
     });
   }
@@ -25,11 +28,11 @@ export class ConfirmService {
   ask(options: ConfirmOptions): Promise<boolean> {
     return new Promise((resolve) =>
       this.confirmation.confirm({
-        header: options.header ?? 'Please confirm',
+        header: options.header ?? this.i18n.t().confirmTitle,
         message: options.message,
         icon: options.icon ?? 'pi pi-question-circle',
-        acceptLabel: options.acceptLabel ?? 'Yes',
-        rejectLabel: 'Cancel',
+        acceptLabel: options.acceptLabel ?? this.i18n.t().yes,
+        rejectLabel: this.i18n.t().cancel,
         acceptButtonProps: { severity: options.danger ? 'danger' : 'primary' },
         rejectButtonProps: { severity: 'secondary', outlined: true },
         accept: () => resolve(true),

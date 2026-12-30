@@ -6,11 +6,25 @@
 @import 'primeicons/primeicons.css';
 
 /* ── CSS custom properties ──────────────────────────────── */
+/* ── BookBridge brand palette (single source of truth) ──── */
+:root {
+  --bb-forest: #244c3b;
+  --bb-forest-deep: #173428;
+  --bb-cream: #f4ebdd;
+  --bb-gold: #d9a441;
+  --bb-sage: #a5b69b;
+  --bb-white: #ffffff;
+  --bb-charcoal: #343b37;
+  --bb-error: #a8322a;
+  --bb-font-heading: 'Playfair Display', 'Noto Sans Gujarati', Georgia, serif;
+  --bb-font-body: 'Inter', 'Noto Sans Gujarati', system-ui, sans-serif;
+}
+
 :root {
   /* Accent — overridden by ThemeService at runtime via element.style.
      Defaults mirror the emerald palette's 500/400 shades. */
-  --app-accent: #10b981;
-  --app-accent-dark: #34d399;
+  --app-accent: var(--bb-forest);
+  --app-accent-dark: var(--bb-sage);
   /* Alias: use --app-primary anywhere you want the selected accent */
   --app-primary: var(--app-accent);
 
@@ -255,4 +269,127 @@ a.p-button:active {
 }
 ::-webkit-scrollbar-thumb:hover {
   background: var(--app-accent, #2563eb);
+}
+
+/* ── Auth screens (global so they reach PrimeNG internals) ── */
+.bb-auth {
+  color-scheme: light;
+  --p-inputtext-background: var(--bb-white);
+  --p-inputtext-color: var(--bb-charcoal);
+  --p-inputtext-border-color: color-mix(in srgb, var(--bb-sage) 75%, var(--bb-charcoal));
+  --p-inputtext-hover-border-color: var(--bb-forest);
+  --p-inputtext-focus-border-color: var(--bb-forest);
+  --p-textarea-background: var(--bb-white);
+  --p-textarea-color: var(--bb-charcoal);
+  --p-textarea-border-color: color-mix(in srgb, var(--bb-sage) 75%, var(--bb-charcoal));
+  --p-textarea-focus-border-color: var(--bb-forest);
+  /* PrimeNG injects its preset at :root at runtime, so buttons are re-themed here. */
+  --p-primary-color: var(--bb-forest);
+  --p-button-primary-background: var(--bb-forest);
+  --p-button-primary-border-color: var(--bb-forest);
+  --p-button-primary-color: var(--bb-white);
+  --p-button-primary-hover-background: var(--bb-forest-deep);
+  --p-button-primary-hover-border-color: var(--bb-forest-deep);
+  --p-button-primary-hover-color: var(--bb-white);
+  --p-button-primary-active-background: var(--bb-forest-deep);
+  --p-button-primary-active-border-color: var(--bb-forest-deep);
+  --p-button-primary-active-color: var(--bb-white);
+  --p-button-outlined-primary-color: var(--bb-forest);
+  --p-button-outlined-primary-border-color: var(--bb-forest);
+  --p-button-outlined-primary-hover-background: var(--bb-cream);
+  --p-button-outlined-primary-active-background: var(--bb-cream);
+  --p-button-outlined-secondary-color: var(--bb-charcoal);
+  --p-button-outlined-secondary-border-color: var(--bb-sage);
+  --p-button-outlined-secondary-hover-background: var(--bb-cream);
+  --p-button-outlined-secondary-active-background: var(--bb-cream);
+
+  .p-inputtext,
+  .p-textarea {
+    width: 100%;
+    min-height: 52px;
+    padding-inline: 16px;
+    border-radius: 14px !important;
+    font-family: var(--bb-font-body);
+    font-size: 1rem !important;
+    transition: border-color 0.2s, box-shadow 0.2s;
+  }
+  .p-inputtext:enabled:focus,
+  .p-textarea:enabled:focus {
+    box-shadow: 0 0 0 4px color-mix(in srgb, var(--bb-gold) 35%, transparent);
+  }
+  .p-inputtext.ng-invalid.ng-touched,
+  .p-textarea.ng-invalid.ng-touched,
+  p-password.ng-invalid.ng-touched .p-inputtext { border-color: var(--bb-error); }
+  .p-textarea { min-height: 96px; padding-block: 12px; resize: vertical; }
+
+  .p-button {
+    min-height: 52px;
+    border-radius: 14px !important;
+    font-size: 1.05rem;
+    transition: transform 0.2s, box-shadow 0.2s, background-color 0.2s;
+  }
+  .p-button:enabled:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 10px 20px color-mix(in srgb, var(--bb-forest) 22%, transparent);
+  }
+}
+
+/* Shared form layout for every auth screen. */
+.bb-form {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  animation: bb-rise 0.45s ease both;
+
+  &__title { margin: 0; font-family: var(--bb-font-heading); font-size: 1.4rem; color: var(--bb-forest); }
+  &__hint { margin: -10px 0 0; }
+  &__field { display: flex; flex-direction: column; gap: 6px; min-width: 0; }
+  &__label { font-weight: 600; }
+  &__error { color: var(--bb-error); font-size: 0.9rem; font-weight: 500; }
+  &__row { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; }
+  &__check { display: flex; align-items: center; gap: 10px; min-height: 32px; cursor: pointer; }
+  &__check input, &__choice input { width: 20px; height: 20px; flex: none; margin: 0; accent-color: var(--bb-forest); }
+  &__link {
+    padding: 0;
+    border: 0;
+    background: none;
+    color: var(--bb-forest);
+    font: inherit;
+    font-weight: 600;
+    text-decoration: underline;
+    text-underline-offset: 3px;
+    cursor: pointer;
+  }
+  &__divider { display: flex; align-items: center; gap: 12px; color: color-mix(in srgb, var(--bb-charcoal) 70%, var(--bb-white)); }
+  &__divider::before, &__divider::after { content: ''; flex: 1; height: 1px; background: var(--bb-sage); }
+}
+
+.bb-auth :focus-visible { outline: 3px solid var(--bb-gold); outline-offset: 2px; }
+
+@keyframes bb-rise {
+  from { opacity: 0; transform: translateY(14px); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .bb-auth *, .bb-auth *::before, .bb-auth *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+  ::view-transition-old(*), ::view-transition-new(*) { animation: none !important; }
+}
+
+/* ── Brand primary ─────────────────────────────────────────
+   PrimeNG injects its preset at :root when the app starts, so these selectors
+   are deliberately more specific than :root. */
+:root:root {
+  --p-primary-color: var(--bb-forest);
+  --p-primary-contrast-color: var(--bb-white);
+  --p-primary-hover-color: var(--bb-forest-deep);
+  --p-primary-active-color: var(--bb-forest-deep);
+}
+:root.app-dark {
+  --p-primary-color: var(--bb-sage);
+  --p-primary-contrast-color: var(--bb-forest-deep);
+  --p-primary-hover-color: var(--bb-cream);
+  --p-primary-active-color: var(--bb-cream);
 }

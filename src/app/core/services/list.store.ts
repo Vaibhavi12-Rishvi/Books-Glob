@@ -34,7 +34,7 @@ export abstract class ListStore<T extends { id: number | string }, F extends obj
   readonly rowsPerPage = [10, 25, 50];
 
   /** Used in toasts: 'Post' -> "Post deleted successfully." */
-  protected abstract readonly entityName: string;
+  protected abstract get entityName(): string;
   protected abstract fetch(query: PageQuery<F>): Observable<PagedResult<T>>;
   protected abstract removeRequest(item: T): Observable<unknown>;
   /** Text for the delete popup, e.g. `post "Hello"`. */

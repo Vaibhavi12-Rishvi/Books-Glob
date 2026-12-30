@@ -1,20 +1,62 @@
-<form class="login" [formGroup]="form" (ngSubmit)="submit()" novalidate>
-  <label class="login__field">
-    <span>Email</span>
-    <input pInputText type="email" formControlName="email" autocomplete="username" />
-    @if (form.controls.email.touched && form.controls.email.invalid) {
-      <small class="login__error">Enter a valid email.</small>
-    }
-  </label>
+@if (method() === 'password') {
+  <form class="bb-form" [formGroup]="form" (ngSubmit)="submit()" novalidate>
+    <h2 class="bb-form__title">{{ t().signInTitle }}</h2>
 
-  <label class="login__field">
-    <span>Password</span>
-    <p-password formControlName="password" [feedback]="false" [toggleMask]="true" [fluid]="true"
-                autocomplete="current-password" />
-    @if (form.controls.password.touched && form.controls.password.invalid) {
-      <small class="login__error">Password is required.</small>
-    }
-  </label>
+    <div class="bb-form__field">
+      <label class="bb-form__label" for="identifier">{{ t().identifier }}</label>
+      <input pInputText id="identifier" type="text" formControlName="identifier" autocomplete="username" />
+      @if (form.controls.identifier.touched && form.controls.identifier.invalid) {
+        <small class="bb-form__error" role="alert">
+          {{ form.controls.identifier.hasError('required') ? t().errRequired : t().errIdentifier }}
+        </small>
+      }
+    </div>
 
-  <p-button type="submit" label="Sign in" [loading]="submitting()" [fluid]="true" />
-</form>
+    <div class="bb-form__field">
+      <label class="bb-form__label" for="password">{{ t().password }}</label>
+      <p-password inputId="password" formControlName="password" autocomplete="current-password" [feedback]="false" [toggleMask]="true" [fluid]="true" />
+      @if (form.controls.password.touched && form.controls.password.invalid) {
+        <small class="bb-form__error" role="alert">{{ t().errRequired }}</small>
+      }
+    </div>
+
+    <div class="bb-form__row">
+      <label class="bb-form__check"><input type="checkbox" formControlName="remember" />{{ t().remember }}</label>
+      <a class="bb-form__link" routerLink="/forgot-password">{{ t().forgot }}</a>
+    </div>
+
+    <p-button type="submit" [label]="t().signIn" [loading]="submitting()" [fluid]="true" />
+    <p-button [label]="t().useOtp" icon="pi pi-mobile" severity="secondary" [outlined]="true" [fluid]="true" (onClick)="switchMethod('otp')" />
+    <div class="bb-form__divider">{{ t().or }}</div>
+    <p-button [label]="t().createAccount" icon="pi pi-user-plus" [outlined]="true" [fluid]="true" routerLink="/signup" />
+  </form>
+} @else {
+  <form class="bb-form" [formGroup]="otpForm" (ngSubmit)="otpSent() ? verifyOtp() : sendOtp()" novalidate>
+    <h2 class="bb-form__title">{{ t().otpTitle }}</h2>
+    <p class="bb-form__hint">{{ t().otpHint }}</p>
+
+    <div class="bb-form__field">
+      <label class="bb-form__label" for="mobile">{{ t().mobile }}</label>
+      <input pInputText id="mobile" type="tel" inputmode="tel" formControlName="mobile" autocomplete="tel" [readonly]="otpSent()" />
+      @if (otpForm.controls.mobile.touched && otpForm.controls.mobile.invalid) {
+        <small class="bb-form__error" role="alert">
+          {{ otpForm.controls.mobile.hasError('required') ? t().errRequired : t().errMobile }}
+        </small>
+      }
+    </div>
+
+    @if (otpSent()) {
+      <div class="bb-form__field">
+        <label class="bb-form__label" for="otp">{{ t().otpCode }}</label>
+        <input pInputText id="otp" type="text" inputmode="numeric" maxlength="6" formControlName="otp" autocomplete="one-time-code" />
+        @if (otpForm.controls.otp.touched && otpForm.controls.otp.invalid) {
+          <small class="bb-form__error" role="alert">{{ t().errOtp }}</small>
+        }
+      </div>
+      <button type="button" class="bb-form__link" (click)="otpSent.set(false)">{{ t().changeNumber }}</button>
+    }
+
+    <p-button type="submit" [label]="otpSent() ? t().verifyOtp : t().sendOtp" [loading]="submitting()" [fluid]="true" />
+    <p-button [label]="t().usePassword" icon="pi pi-lock" severity="secondary" [outlined]="true" [fluid]="true" (onClick)="switchMethod('password')" />
+  </form>
+}

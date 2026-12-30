@@ -1,7 +1,9 @@
 export const environment = {
   production: true,
   envName: 'prod' as const,
-  appName: 'My App',
+  appName: 'BookBridge',
+  /** false = no auth backend yet: auth forms validate, then show a "design preview" notice and send nothing. */
+  authConnected: false,
   /** PrimeUI license key (required by PrimeNG 22+): https://primeui.dev */
   primeNgLicenseKey: '',
   apiBase: 'https://api.example.com/api/v1',
