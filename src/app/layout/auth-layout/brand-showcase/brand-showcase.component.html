@@ -1,40 +1,12 @@
 <div class="brand">
-  <div class="brand__copy">
-    <h2 class="brand__slogan">
-      <span class="brand__line">{{ t().sloganLine1 }}</span>
-      <span class="brand__line brand__line--accent">{{ t().sloganLine2 }}</span>
-    </h2>
-    <p class="brand__text">{{ t().brandText }}</p>
-  </div>
+  <!-- Decorative blurred copy that fills the space around the portrait animation. -->
+  <picture>
+    <source media="(prefers-reduced-motion: reduce)" [srcset]="poster" />
+    <img class="brand__backdrop" [src]="animation" alt="" />
+  </picture>
 
-  <div class="stage">
-    <div class="stage__glow" aria-hidden="true"></div>
-
-    @for (i of particles; track i) {
-      <span class="stage__particle" aria-hidden="true"></span>
-    }
-    @for (book of books; track book) {
-      <span class="stage__book" aria-hidden="true"></span>
-    }
-
-    <div class="stage__frame">
-      <picture>
-        <source media="(prefers-reduced-motion: reduce)" srcset="bookbridge-poster.jpg" />
-        <img class="stage__video" src="Magical%20BookBridge%20Reading%20Journey%20(0.25x).gif" width="380" height="507" [alt]="t().heroAlt" />
-      </picture>
-      <div class="stage__cover" aria-hidden="true"><i class="pi pi-book"></i></div>
-    </div>
-
-    <div class="stage__open-book" aria-hidden="true">
-      @for (page of pages; track page) {
-        <span class="stage__page"></span>
-      }
-    </div>
-  </div>
-
-  <ul class="brand__highlights">
-    @for (item of highlights(); track item.icon) {
-      <li class="brand__chip"><i [class]="item.icon" aria-hidden="true"></i>{{ item.label }}</li>
-    }
-  </ul>
+  <picture class="brand__video">
+    <source media="(prefers-reduced-motion: reduce)" [srcset]="poster" />
+    <img class="brand__gif" [src]="animation" width="380" height="507" [alt]="t().heroAlt" />
+  </picture>
 </div>

@@ -1,6 +1,7 @@
-import { Component, computed, inject } from '@angular/core';
+import { Component, inject } from '@angular/core';
 import { LanguageService } from '../../../core/services/language.service';
 
+/** Story animation shown beside the sign-in forms. */
 @Component({
   selector: 'app-brand-showcase',
   templateUrl: './brand-showcase.component.html',
@@ -9,14 +10,7 @@ import { LanguageService } from '../../../core/services/language.service';
 export class BrandShowcaseComponent {
   readonly t = inject(LanguageService).t;
 
-  readonly highlights = computed(() => [
-    { icon: 'pi pi-shopping-bag', label: this.t().buyBooks },
-    { icon: 'pi pi-tag', label: this.t().sellBooks },
-    { icon: 'pi pi-gift', label: this.t().donateBooks },
-  ]);
-
-  /** Decorative only; positions and timing come from the stylesheet. */
-  readonly books = [1, 2, 3, 4];
-  readonly particles = Array.from({ length: 16 }, (_, i) => i);
-  readonly pages = [1, 2, 3];
+  readonly animation = 'Magical%20BookBridge%20Reading%20Journey%20(0.25x).gif';
+  /** Still frame shown to visitors who prefer reduced motion. */
+  readonly poster = 'story/1.webp';
 }

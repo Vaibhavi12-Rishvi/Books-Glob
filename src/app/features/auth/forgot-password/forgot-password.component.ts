@@ -6,9 +6,9 @@ import { InputText } from 'primeng/inputtext';
 import { finalize } from 'rxjs';
 import { AccountService } from '../../../core/services/account.service';
 import { LanguageService } from '../../../core/services/language.service';
-import { NotificationService } from '../../../core/services/notification.service';
 import { identifierValidator } from '../../../core/utils/auth-validators.util';
 
+/** Asks for a password reset link or code. */
 @Component({
   selector: 'app-forgot-password',
   imports: [ReactiveFormsModule, RouterLink, Button, InputText],
@@ -17,10 +17,10 @@ import { identifierValidator } from '../../../core/utils/auth-validators.util';
 export class ForgotPasswordComponent {
   private readonly fb = inject(FormBuilder);
   private readonly account = inject(AccountService);
-  private readonly notify = inject(NotificationService);
   readonly t = inject(LanguageService).t;
 
   readonly submitting = signal(false);
+  readonly sent = signal(false);
 
   readonly form = this.fb.nonNullable.group({
     identifier: ['', [Validators.required, identifierValidator]],
@@ -36,7 +36,7 @@ export class ForgotPasswordComponent {
       .forgotPassword(this.form.getRawValue().identifier.trim())
       .pipe(finalize(() => this.submitting.set(false)))
       .subscribe({
-        next: () => this.notify.success(this.t().resetSent),
+        next: () => this.sent.set(true),
         error: () => undefined,
       });
   }
