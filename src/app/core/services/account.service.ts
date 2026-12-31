@@ -1,9 +1,9 @@
-import { Injectable, inject } from '@angular/core';
+import { DOCUMENT, Injectable, inject } from '@angular/core';
 import { HttpClient } from '@angular/common/http';
 import { EMPTY, Observable, defer, tap } from 'rxjs';
 import { environment } from '../../../environments/environment';
 import { API } from '../constants/api-endpoints.const';
-import { OtpVerifyRequest, RegisterRequest } from '../../models/auth.model';
+import { OtpVerifyRequest, RegisterRequest, SocialProvider } from '../../models/auth.model';
 import { LoginRequest, LoginResponse } from '../../models/user.model';
 import { ApiBaseService } from './api-base.service';
 import { AuthService } from './auth.service';
@@ -22,6 +22,7 @@ export class AccountService {
   private readonly auth = inject(AuthService);
   private readonly i18n = inject(LanguageService);
   private readonly notify = inject(NotificationService);
+  private readonly document = inject(DOCUMENT);
 
   readonly connected: boolean = environment.authConnected;
 
@@ -51,6 +52,16 @@ export class AccountService {
 
   forgotPassword(identifier: string): Observable<void> {
     return this.guard(this.post<void>(API.auth.forgotPassword, { identifier }));
+  }
+
+  /** OAuth is a full-page redirect: the backend sends the browser on to the provider. */
+  socialLogin(provider: SocialProvider): Observable<never> {
+    return this.guard(
+      defer(() => {
+        this.document.location.assign(`${this.api.url}${API.auth.social}/${provider}`);
+        return EMPTY;
+      }),
+    );
   }
 
   private post<T>(path: string, body: unknown): Observable<T> {

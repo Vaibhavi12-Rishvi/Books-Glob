@@ -1,1 +1,35 @@
-:host { display: flex; flex-direction: column; gap: 20px; }
+:host { display: flex; flex-direction: column; gap: calc(12 * var(--u)); }
+:host .bb-form { gap: calc(13 * var(--u)); }
+:host ::ng-deep .p-button { min-height: calc(54 * var(--u)); }
+
+.social {
+  &__row { display: flex; justify-content: center; gap: calc(28 * var(--u)); margin-top: calc(10 * var(--u)); }
+  &__button {
+    display: grid;
+    place-items: center;
+    width: calc(57 * var(--u));
+    height: calc(57 * var(--u));
+    border: 1px solid color-mix(in srgb, var(--bb-sage) 55%, transparent);
+    border-radius: 50%;
+    background: var(--bb-ivory);
+    color: var(--bb-black);
+    cursor: pointer;
+    transition: transform 0.2s, box-shadow 0.2s;
+  }
+  &__button:hover { transform: translateY(-3px); box-shadow: 0 10px 20px color-mix(in srgb, var(--bb-forest) 18%, transparent); }
+  &__button:active { transform: scale(0.95); }
+  &__button svg { width: calc(27 * var(--u)); height: calc(27 * var(--u)); }
+  &__button i { font-size: calc(30 * var(--u)); }
+  &__red { fill: var(--bb-google-red); }
+  &__blue { fill: var(--bb-google-blue); }
+  &__yellow { fill: var(--bb-brand-yellow); }
+  &__green { fill: var(--bb-google-green); }
+  &__ms-red { fill: var(--bb-ms-red); }
+  &__ms-green { fill: var(--bb-ms-green); }
+  &__ms-blue { fill: var(--bb-ms-blue); }
+}
+
+.login {
+  &__switch { margin: 0; text-align: center; }
+  &__switch a { margin-left: 6px; text-decoration: none; }
+}

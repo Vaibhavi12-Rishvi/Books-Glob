@@ -1,4 +1,7 @@
 {
+  "framework": "angular",
+  "buildCommand": "npm run build",
+  "outputDirectory": "dist/angular-template/browser",
   "cleanUrls": true,
   "trailingSlash": false,
   "rewrites": [

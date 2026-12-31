@@ -20,4 +20,11 @@ describe('AccountService', () => {
     TestBed.inject(HttpTestingController).verify();
     expect(emitted).toBe(false);
   });
+
+  it('does not leave the page for social login while the backend is not connected', () => {
+    let done = false;
+    TestBed.inject(AccountService).socialLogin('google').subscribe({ complete: () => (done = true) });
+    TestBed.inject(HttpTestingController).verify();
+    expect(done).toBe(true);
+  });
 });

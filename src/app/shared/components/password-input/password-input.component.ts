@@ -16,6 +16,7 @@ import { LanguageService } from '../../../core/services/language.service';
 export class PasswordInputComponent implements ControlValueAccessor {
   readonly inputId = input.required<string>();
   readonly autocomplete = input('current-password');
+  readonly placeholder = input('');
   readonly t = inject(LanguageService).t;
 
   readonly value = signal('');

@@ -1,23 +1,78 @@
+@use 'sass:math';
 @use '../../../../styles/breakpoints' as bp;
+
+$scenes: 8;
+$scene-time: 3s;
+$sparks: 8;
 
 :host { display: block; height: 100%; }
 
-/* The whole GIF at full height; a blurred copy of it fills the rest of the panel. */
 .brand {
   position: relative;
   height: 100%;
   overflow: hidden;
 
+  &__scene,
   &__backdrop,
-  &__video,
-  &__gif { position: absolute; inset: 0; width: 100%; height: 100%; }
+  &__picture { position: absolute; inset: 0; width: 100%; height: 100%; }
+  &__scene { opacity: 0; animation: scene-fade ($scenes * $scene-time) ease-in-out infinite; }
   &__backdrop { object-fit: cover; filter: blur(28px); transform: scale(1.15); }
-  &__gif { object-fit: contain; }
+  /* `scale` is animated on its own so it does not replace the centring `transform` below. */
+  &__picture { object-fit: contain; animation: scene-zoom ($scenes * $scene-time) linear infinite; }
+
+  &__spark {
+    position: absolute;
+    bottom: -12px;
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: var(--bb-gold);
+    box-shadow: 0 0 14px 4px color-mix(in srgb, var(--bb-gold) 60%, transparent);
+    opacity: 0;
+    animation: spark-rise 9s ease-in infinite;
+  }
 }
 
-/* Side by side: the GIF keeps its own shape and its side edges fade into the backdrop. */
+/* Each scene, and its zoom, starts one step after the one before. */
+@for $i from 1 through $scenes {
+  .brand__scene:nth-of-type(#{$i}),
+  .brand__scene:nth-of-type(#{$i}) .brand__picture { animation-delay: ($i - 1) * $scene-time; }
+}
+
+@for $i from 1 through $sparks {
+  .brand__spark:nth-of-type(#{$scenes + $i}) {
+    left: math.percentage(math.div($i - 0.5, $sparks));
+    animation-delay: (($i * 5) % $sparks) * 1.1s;
+  }
+}
+
+/* A scene is on screen for one eighth of the loop (12.5%) and overlaps the next while fading. */
+@keyframes scene-fade {
+  0% { opacity: 0; }
+  4%, 12.5% { opacity: 1; }
+  16.5%, 100% { opacity: 0; }
+}
+
+@keyframes scene-zoom {
+  from { scale: 1; }
+  16.5%, to { scale: 1.05; }
+}
+
+@keyframes spark-rise {
+  15% { opacity: 0.9; }
+  to { opacity: 0; transform: translate(24px, -75vh) scale(0.4); }
+}
+
+/* Reduced motion: one still picture of the two children reading. */
+@media (prefers-reduced-motion: reduce) {
+  .brand__scene, .brand__picture { animation: none; }
+  .brand__scene:nth-of-type(4) { opacity: 1; }
+  .brand__spark { display: none; }
+}
+
+/* Side by side: the picture keeps its own shape and its side edges fade into the backdrop. */
 @include bp.respond-up(bp.$bp-lg) {
-  .brand__gif {
+  .brand__picture {
     inset: 0 auto 0 50%;
     width: auto;
     max-width: 100%;

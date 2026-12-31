@@ -274,6 +274,22 @@ a.p-button:active {
 /* ── Auth screens (global so they reach PrimeNG internals) ── */
 .bb-auth {
   color-scheme: light;
+  --bb-forest: #1b513c;
+  --bb-forest-deep: #123d2e;
+  --bb-cream: #f8f3e8;
+  --bb-ivory: #fffdf7;
+  --bb-gold: #e8b94f;
+  --bb-sage: #a9bca5;
+  --bb-black: #111111;
+  --bb-highlight: #ffffff;
+  --bb-google-red: #ea4335;
+  --bb-google-blue: #4285f4;
+  --bb-google-green: #34a853;
+  --bb-brand-yellow: #fbbc05;
+  --bb-ms-red: #f25022;
+  --bb-ms-green: #7fba00;
+  --bb-ms-blue: #00a4ef;
+  --bb-white: var(--bb-ivory);
   --p-inputtext-background: var(--bb-white);
   --p-inputtext-color: var(--bb-charcoal);
   --p-inputtext-border-color: color-mix(in srgb, var(--bb-sage) 75%, var(--bb-charcoal));
@@ -306,13 +322,15 @@ a.p-button:active {
   .p-inputtext,
   .p-textarea {
     width: 100%;
-    min-height: 52px;
-    padding-inline: 16px;
-    border-radius: 14px !important;
+    min-height: calc(62 * var(--u));
+    padding-inline: calc(16 * var(--u));
+    border-radius: calc(20 * var(--u)) !important;
     font-family: var(--bb-font-body);
-    font-size: 1rem !important;
+    font-size: calc(18 * var(--u)) !important;
     transition: border-color 0.2s, box-shadow 0.2s;
   }
+  .p-inputtext::placeholder,
+  .p-textarea::placeholder { color: color-mix(in srgb, var(--bb-charcoal) 72%, var(--bb-ivory)); }
   .p-inputtext:enabled:focus,
   .p-textarea:enabled:focus {
     box-shadow: 0 0 0 4px color-mix(in srgb, var(--bb-gold) 35%, transparent);
@@ -323,9 +341,9 @@ a.p-button:active {
   .p-textarea { min-height: 96px; padding-block: 12px; resize: vertical; }
 
   .p-button {
-    min-height: 52px;
-    border-radius: 14px !important;
-    font-size: 1.05rem;
+    min-height: calc(61 * var(--u));
+    border-radius: 999px !important;
+    font-size: calc(19 * var(--u));
     transition: transform 0.2s, box-shadow 0.2s, background-color 0.2s;
   }
   .p-button:enabled:hover {
@@ -338,11 +356,17 @@ a.p-button:active {
 .bb-form {
   display: flex;
   flex-direction: column;
-  gap: 18px;
+  gap: calc(18 * var(--u, 1px));
   animation: bb-rise 0.45s ease both;
 
   &__title { margin: 0; font-family: var(--bb-font-heading); font-size: 1.4rem; color: var(--bb-forest); }
-  &__hint { margin: -10px 0 0; }
+  &__hint { margin: -6px 0 0; text-align: center; }
+  &__header { text-align: center; }
+  &__heading { margin: 0; font-family: var(--bb-font-heading); font-size: calc(44 * var(--u)); line-height: 1.15; text-wrap: balance; color: var(--bb-forest-deep); }
+  &__sub { margin: calc(8 * var(--u)) 0 0; font-size: calc(20 * var(--u)); }
+  &__ornament { display: flex; align-items: center; justify-content: center; gap: calc(16 * var(--u)); margin-top: calc(10 * var(--u)); color: var(--bb-gold); }
+  &__ornament svg { width: calc(28 * var(--u, 1px)); height: calc(28 * var(--u, 1px)); fill: currentcolor; }
+  &__ornament::before, &__ornament::after { content: ''; width: calc(68 * var(--u)); height: 1px; background: var(--bb-sage); }
   &__field { display: flex; flex-direction: column; gap: 6px; min-width: 0; }
   &__label { font-weight: 600; }
   &__error { display: flex; align-items: flex-start; gap: 6px; color: var(--bb-error); font-size: 0.95rem; font-weight: 500; animation: bb-rise 0.25s ease; }
@@ -365,9 +389,11 @@ a.p-button:active {
     text-underline-offset: 3px;
     cursor: pointer;
   }
-  &__divider { display: flex; align-items: center; gap: 12px; color: color-mix(in srgb, var(--bb-charcoal) 70%, var(--bb-white)); }
+  &__divider { display: flex; align-items: center; gap: 12px; margin: 0; color: color-mix(in srgb, var(--bb-charcoal) 70%, var(--bb-white)); }
   &__divider::before, &__divider::after { content: ''; flex: 1; height: 1px; background: var(--bb-sage); }
 }
+
+.bb-sr-only { position: absolute; width: 1px; height: 1px; margin: -1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 
 .bb-auth :focus-visible { outline: 3px solid var(--bb-gold); outline-offset: 2px; }
 
@@ -403,23 +429,9 @@ a.p-button:active {
 .bb-input {
   position: relative;
 
-  > i { position: absolute; top: 18px; left: 17px; z-index: 1; color: var(--bb-sage); pointer-events: none; transition: color 0.2s, transform 0.2s; }
+  > i { position: absolute; top: calc(21 * var(--u, 1px)); left: calc(23 * var(--u, 1px)); font-size: calc(21 * var(--u, 1px)); z-index: 1; color: var(--bb-sage); pointer-events: none; transition: color 0.2s, transform 0.2s; }
   &:focus-within > i { color: var(--bb-forest); transform: scale(1.12); }
-  .p-inputtext, .p-textarea { padding-left: 46px; }
-}
-
-/* Two-way choice with a sliding thumb. */
-.bb-segment {
-  position: relative;
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  padding: 4px;
-  border: 1px solid color-mix(in srgb, var(--bb-sage) 60%, transparent);
-  border-radius: 16px;
-
-  &__thumb { position: absolute; top: 4px; bottom: 4px; left: 4px; width: calc(50% - 4px); border-radius: 12px; background: var(--bb-cream); box-shadow: inset 0 -3px 0 var(--bb-gold); transition: transform 0.35s cubic-bezier(0.3, 1.2, 0.4, 1); }
-  &--second &__thumb { transform: translateX(100%); }
-  &__option { position: relative; display: flex; align-items: center; justify-content: center; gap: 8px; min-height: 44px; border: 0; border-radius: 12px; background: none; color: var(--bb-charcoal); font: 600 1rem var(--bb-font-body); cursor: pointer; }
+  .p-inputtext, .p-textarea { padding-left: calc(68 * var(--u, 1px)); }
 }
 
 /* Button press and shine. */

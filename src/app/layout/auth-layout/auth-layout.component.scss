@@ -1,112 +1,121 @@
 @use '../../../styles/breakpoints' as bp;
 
+/* --u is one pixel of the 1672 x 941 design, scaled so the whole design fits the screen. */
 .auth {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
-  grid-template-rows: var(--auth-bar-h) 1fr;
+  --u: min(100vw / 1672, 100dvh / 941);
+  position: relative;
   min-height: 100dvh;
-  --auth-bar-h: 68px;
-  background: var(--bb-white);
+  overflow: clip;
+  background: var(--bb-cream);
   color: var(--bb-charcoal);
   font-family: var(--bb-font-body);
-  font-size: 1rem;
+  font-size: calc(17 * var(--u));
 
-  &__bar {
-    position: sticky;
-    top: 0;
-    z-index: 10;
-    grid-column: 1 / -1;
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 8px;
-    padding: 0 clamp(12px, 3vw, 40px);
-    border-bottom: 1px solid color-mix(in srgb, var(--bb-sage) 45%, transparent);
-    background: var(--bb-white);
-    view-transition-name: bb-bar;
+  &__scene { position: fixed; inset: 0; view-transition-name: bb-showcase; }
+
+  &__main {
+    position: relative;
+    width: calc(540 * var(--u));
+    min-height: 100dvh;
+    margin-left: auto;
+    margin-right: calc(85 * var(--u));
+    padding: calc(132 * var(--u)) 0 calc(50 * var(--u));
   }
 
-  &__showcase {
-    position: sticky;
-    top: var(--auth-bar-h);
-    height: calc(100dvh - var(--auth-bar-h));
-    overflow: hidden;
-    background: linear-gradient(160deg, var(--bb-cream), color-mix(in srgb, var(--bb-sage) 45%, var(--bb-cream)));
-    view-transition-name: bb-showcase;
+  &__lang { position: absolute; top: calc(32 * var(--u)); right: calc(-45 * var(--u)); z-index: 2; display: flex; align-items: center; gap: calc(16 * var(--u)); }
+  &__lang > i { font-size: calc(25 * var(--u)); }
+  &__lang {
+    --p-select-background: var(--bb-cream);
+    --p-select-color: var(--bb-charcoal);
+    --p-select-border-color: color-mix(in srgb, var(--bb-sage) 45%, transparent);
+    --p-select-hover-border-color: var(--bb-forest);
+    --p-select-focus-border-color: var(--bb-forest);
+    --p-select-border-radius: 99px;
+    --p-select-padding-x: calc(16 * var(--u));
+    --p-select-padding-y: calc(7 * var(--u));
+    --p-select-overlay-background: var(--bb-ivory);
+    --p-select-overlay-color: var(--bb-charcoal);
+    --p-select-overlay-border-color: var(--bb-sage);
+    --p-select-option-color: var(--bb-charcoal);
+    --p-select-option-focus-background: var(--bb-cream);
+    --p-select-option-focus-color: var(--bb-forest-deep);
+    --p-select-option-selected-background: var(--bb-forest);
+    --p-select-option-selected-color: var(--bb-ivory);
+    --p-select-option-selected-focus-background: var(--bb-forest-deep);
+    --p-select-option-selected-focus-color: var(--bb-ivory);
   }
+  &__lang p-select { min-width: calc(120 * var(--u)); font-size: calc(17 * var(--u)); }
 
-  &__main { display: flex; padding: clamp(16px, 4vw, 48px); }
+  &__card { position: relative; animation: panel-in 0.7s cubic-bezier(0.2, 0.9, 0.3, 1) both; }
+  &__leaves { position: absolute; top: calc(-24 * var(--u)); right: calc(-31 * var(--u)); width: calc(128 * var(--u)); height: auto; }
 
-  &__card {
-    width: 100%;
-    max-width: 500px;
-    margin: auto;
-    padding: clamp(20px, 3vw, 40px);
-    border: 1px solid color-mix(in srgb, var(--bb-sage) 45%, transparent);
-    border-radius: 28px;
-    background: var(--bb-white);
-    box-shadow: 0 24px 60px color-mix(in srgb, var(--bb-forest) 12%, transparent);
+  &__panel {
+    position: relative;
+    isolation: isolate;
+    min-height: calc(720 * var(--u));
+    padding: calc(30 * var(--u)) calc(49 * var(--u)) calc(24 * var(--u)) calc(52 * var(--u));
+    view-transition-name: bb-panel;
   }
+  /* Slightly tilted outline with a thin white stripe. */
+  &__shape { position: absolute; inset: 0; z-index: -1; filter: drop-shadow(0 calc(14 * var(--u)) calc(22 * var(--u)) color-mix(in srgb, var(--bb-forest-deep) 18%, transparent)); }
+  &__shape { --card-fill: color-mix(in srgb, var(--bb-ivory) 65%, var(--bb-cream)); }
+  &__cap { position: absolute; left: 0; display: block; width: 100%; overflow: visible; }
+  &__cap--top { top: 0; height: calc(130 * var(--u)); }
+  &__cap--bottom { bottom: 0; height: calc(84 * var(--u)); }
+  &__fill { fill: var(--card-fill); }
+  &__stripe { fill: none; stroke: var(--bb-highlight); stroke-width: 2.5px; vector-effect: non-scaling-stroke; }
+  &__middle { position: absolute; top: calc(130 * var(--u) - 1px); bottom: calc(84 * var(--u) - 1px); left: -1px; right: -1px; border-inline: 2.5px solid var(--bb-highlight); background: var(--card-fill); }
   /* Two identical animations with different names: switching language restarts the fade. */
-  &__card--gu > * { animation: fade-gu 0.45s ease; }
-  &__card--en > * { animation: fade-en 0.45s ease; }
-
-  &__header { margin: 0 0 20px; }
-  &__title { margin: 0; font-family: var(--bb-font-heading); font-size: clamp(1.45rem, 2vw, 1.75rem); line-height: 1.35; text-wrap: balance; color: var(--bb-forest); }
-  &__subtitle { margin: 6px 0 0; }
+  &__panel--gu > :not(.auth__shape) { animation: fade-gu 0.45s ease; }
+  &__panel--en > :not(.auth__shape) { animation: fade-en 0.45s ease; }
 
   &__view { view-transition-name: bb-view; }
-  &__safety { display: flex; align-items: center; justify-content: center; gap: 8px; margin: 22px 0 0; font-size: 0.92rem; text-align: center; }
-  &__safety i { color: var(--bb-gold); }
 
-  &__thumb { position: absolute; top: 6px; bottom: 6px; left: 6px; width: calc(50% - 9px); border-radius: 14px; background: var(--bb-forest); transition: transform 0.4s cubic-bezier(0.3, 1.2, 0.4, 1); }
-  /* No thumb on screens that belong to neither tab (signup, forgot password). */
-  &__thumb { opacity: 0; }
+  &__tabs { position: relative; display: grid; grid-template-columns: 1fr 1fr; gap: calc(21 * var(--u)); margin-bottom: calc(30 * var(--u)); }
+  &__thumb {
+    position: absolute;
+    inset: 0 auto 0 0;
+    width: calc(50% - 10.5 * var(--u));
+    border-radius: 99px;
+    background: var(--bb-forest-deep);
+    box-shadow: 0 8px 18px color-mix(in srgb, var(--bb-forest-deep) 30%, transparent);
+    opacity: 0; /* Stays hidden on screens that belong to neither tab. */
+    transition: transform 0.45s cubic-bezier(0.3, 1.2, 0.4, 1), opacity 0.2s;
+  }
   &__tabs:has(&__tab--active) &__thumb { opacity: 1; }
-  &__tabs:has(&__tab:last-child.auth__tab--active) &__thumb { transform: translateX(calc(100% + 6px)); }
-
-  &__tabs { position: relative; display: grid; grid-template-columns: 1fr 1fr; gap: 6px; margin-bottom: 24px; padding: 6px; border-radius: 18px; background: var(--bb-cream); }
+  &__tabs:has(&__tab:last-child.auth__tab--active) &__thumb { transform: translateX(calc(100% + 21 * var(--u))); }
   &__tab {
     position: relative;
     display: flex;
     align-items: center;
     justify-content: center;
-    gap: 8px;
-    min-height: 46px;
-    border-radius: 14px;
+    gap: calc(14 * var(--u));
+    height: calc(59 * var(--u));
+    border-radius: 99px;
+    background: color-mix(in srgb, var(--bb-cream) 85%, transparent);
     color: var(--bb-charcoal);
+    font-size: calc(19 * var(--u));
     font-weight: 600;
-    text-align: center;
     text-decoration: none;
     transition: background-color 0.25s, color 0.25s;
   }
-  &__tab--active { color: var(--bb-white); }
+  &__tab i { font-size: calc(22 * var(--u)); }
+  &__tab--active { background: transparent; color: var(--bb-ivory); }
+
+  &__admin { position: absolute; top: calc(100% + 10 * var(--u)); left: 50%; translate: -50% 0; color: var(--bb-forest); font-size: calc(14 * var(--u)); white-space: nowrap; }
 }
 
-/* Short laptop screens: keep the sign-in button above the fold. */
-@media (min-width: bp.$bp-lg) and (max-height: 820px) {
-  .auth__main { padding-block: 16px; }
-  .auth__card { padding-block: 20px; }
-  .auth__header { margin: 0 0 12px; }
-  .auth__tabs { margin-bottom: 16px; }
-}
-
+@keyframes panel-in { from { opacity: 0; transform: translateY(28px) scale(0.97); } }
 @keyframes fade-gu { from { opacity: 0.2; } }
 @keyframes fade-en { from { opacity: 0.2; } }
 
+/* Tablets and phones: the artwork becomes a header and the card overlaps it. */
 @include bp.respond-down(bp.$bp-lg - 1px) {
-  .auth { grid-template-columns: minmax(0, 1fr); align-content: start; }
-  .auth__showcase { position: static; height: auto; }
-}
-
-/* Phones: the form is a sheet that slides up over the hero. */
-@include bp.respond-down(bp.$bp-md - 1px) {
-  .auth__main { position: relative; margin-top: -24px; padding: 0; }
-  .auth__card {
-    max-width: none;
-    padding: 24px 18px 32px;
-    border: 0;
-    border-radius: 28px 28px 0 0;
-    box-shadow: 0 -10px 30px color-mix(in srgb, var(--bb-forest) 14%, transparent);
-  }
+  .auth { --u: 0.9px; }
+  .auth__scene { position: absolute; bottom: auto; height: 260px; overflow: hidden; border-radius: 0 0 50% 50% / 0 0 40px 40px; }
+  .auth__main { width: min(100% - 24px, 500px); margin-inline: auto; padding: 210px 0 48px; }
+  .auth__lang { top: 16px; right: 0; }
+  .auth__lang > i { display: none; }
+  .auth__leaves { right: -10px; }
+  .auth__panel { min-height: 0; padding: 26px 22px 30px; }
 }

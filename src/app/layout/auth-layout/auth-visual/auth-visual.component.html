@@ -1,0 +1,40 @@
+<div class="scene">
+  <div class="scene__art" role="img" [attr.aria-label]="t().heroAlt">
+    <img class="scene__picture" src="auth/scene.webp" width="2508" height="1412" alt="" fetchpriority="high" />
+    <span class="scene__glow" aria-hidden="true"></span>
+    @for (book of books; track book) {
+      <img class="scene__book" [src]="'auth/book-' + book + '.webp'" alt="" />
+    }
+    <div class="scene__particles" aria-hidden="true">
+      @for (particle of particles; track particle) {
+        <span class="scene__particle"></span>
+      }
+    </div>
+  </div>
+
+  <div class="scene__brand">
+    <img class="scene__mark" src="auth/logo-mark.webp" width="82" height="68" alt="" />
+    <div>
+      <p class="scene__name">BookBridge</p>
+      <p class="scene__motto">{{ t().motto }}</p>
+    </div>
+  </div>
+
+  <div class="scene__copy">
+    <p class="scene__headline">
+      <span>{{ t().heroLine1 }}</span>
+      <span>{{ t().heroLine2 }} <em class="scene__accent">{{ t().heroAccent }}</em></span>
+    </p>
+    <p class="scene__tagline">{{ t().heroTagline }}</p>
+  </div>
+
+  <ul class="scene__features">
+    <li class="scene__feature"><svg class="scene__icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M1 4c4-2 8-1 10.5 1.5V21C9 19 5 18 1 19.5zM23 4c-4-2-8-1-10.5 1.5V21c2.5-2 6.5-3 10.5-1.5z" /></svg><span>{{ t().featureExplore }}</span></li>
+    <li class="scene__feature"><i class="pi pi-star-fill" aria-hidden="true"></i><span>{{ t().featureTrack }}</span></li>
+    <li class="scene__feature"><i class="pi pi-users" aria-hidden="true"></i><span>{{ t().featureShare }}</span></li>
+  </ul>
+
+  <p class="scene__scroll" aria-hidden="true">
+    <span class="scene__mouse"></span>{{ t().scrollHint }}<i class="pi pi-arrow-down"></i>
+  </p>
+</div>

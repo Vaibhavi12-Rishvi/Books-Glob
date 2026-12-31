@@ -1,12 +1,13 @@
-<div class="brand">
-  <!-- Decorative blurred copy that fills the space around the portrait animation. -->
-  <picture>
-    <source media="(prefers-reduced-motion: reduce)" [srcset]="poster" />
-    <img class="brand__backdrop" [src]="animation" alt="" />
-  </picture>
+<div class="brand" role="img" [attr.aria-label]="t().heroAlt">
+  @for (scene of scenes; track scene) {
+    <div class="brand__scene">
+      <!-- Blurred copy that fills the space around the portrait picture. -->
+      <img class="brand__backdrop" [src]="scene" alt="" />
+      <img class="brand__picture" [src]="scene" width="380" height="507" alt="" />
+    </div>
+  }
 
-  <picture class="brand__video">
-    <source media="(prefers-reduced-motion: reduce)" [srcset]="poster" />
-    <img class="brand__gif" [src]="animation" width="380" height="507" [alt]="t().heroAlt" />
-  </picture>
+  @for (spark of sparks; track spark) {
+    <span class="brand__spark"></span>
+  }
 </div>

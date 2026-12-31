@@ -8,15 +8,14 @@ describe('BrandShowcase', () => {
     return fixture.nativeElement as HTMLElement;
   };
 
-  it('shows the animation with a description', () => {
-    const el = create();
-    expect(el.querySelector('.brand__gif')?.getAttribute('src')).toContain('.gif');
-    expect(el.querySelector('.brand__gif')?.getAttribute('alt')).toBeTruthy();
+  it('shows every scene of the story in order', () => {
+    const sources = Array.from(create().querySelectorAll('.brand__picture'), (img) => img.getAttribute('src'));
+    expect(sources.length).toBe(8);
+    expect(sources[0]).toBe('story/scene-1.webp');
+    expect(sources[7]).toBe('story/scene-8.webp');
   });
 
-  it('offers a still image to visitors who prefer reduced motion', () => {
-    const source = create().querySelector('source');
-    expect(source?.getAttribute('media')).toBe('(prefers-reduced-motion: reduce)');
-    expect(source?.getAttribute('srcset')).toBe('story/1.webp');
+  it('describes the animation for screen readers', () => {
+    expect(create().querySelector('[role="img"]')?.getAttribute('aria-label')).toBeTruthy();
   });
 });
