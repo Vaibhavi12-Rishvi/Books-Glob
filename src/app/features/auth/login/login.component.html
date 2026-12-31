@@ -1,10 +1,19 @@
+<div class="bb-segment" role="group" [attr.aria-label]="t().loginMethod" [class.bb-segment--second]="method() === 'otp'">
+  <span class="bb-segment__thumb" aria-hidden="true"></span>
+  <button type="button" class="bb-segment__option" [attr.aria-pressed]="method() === 'password'" (click)="switchMethod('password')"><i class="pi pi-lock" aria-hidden="true"></i>{{ t().methodPassword }}</button>
+  <button type="button" class="bb-segment__option" [attr.aria-pressed]="method() === 'otp'" (click)="switchMethod('otp')"><i class="pi pi-mobile" aria-hidden="true"></i>{{ t().methodOtp }}</button>
+</div>
+
 @if (method() === 'password') {
   <form class="bb-form" [formGroup]="form" (ngSubmit)="submit()" novalidate>
     <h2 class="bb-form__title">{{ t().signInTitle }}</h2>
 
     <div class="bb-form__field">
       <label class="bb-form__label" for="identifier">{{ t().identifier }}</label>
-      <input pInputText id="identifier" type="text" formControlName="identifier" autocomplete="username" />
+      <div class="bb-input">
+        <i class="pi pi-user" aria-hidden="true"></i>
+        <input pInputText id="identifier" type="text" formControlName="identifier" autocomplete="username" />
+      </div>
       @if (form.controls.identifier.touched && form.controls.identifier.invalid) {
         <small class="bb-form__error" role="alert">
           {{ form.controls.identifier.hasError('required') ? t().errRequired : t().errIdentifier }}
@@ -14,7 +23,10 @@
 
     <div class="bb-form__field">
       <label class="bb-form__label" for="password">{{ t().password }}</label>
-      <p-password inputId="password" formControlName="password" autocomplete="current-password" [feedback]="false" [toggleMask]="true" [fluid]="true" />
+      <div class="bb-input">
+        <i class="pi pi-lock" aria-hidden="true"></i>
+        <app-password-input inputId="password" formControlName="password" autocomplete="current-password" />
+      </div>
       @if (form.controls.password.touched && form.controls.password.invalid) {
         <small class="bb-form__error" role="alert">{{ t().errRequired }}</small>
       }
@@ -26,9 +38,8 @@
     </div>
 
     <p-button type="submit" [label]="t().signIn" [loading]="submitting()" [fluid]="true" />
-    <p-button [label]="t().useOtp" icon="pi pi-mobile" severity="secondary" [outlined]="true" [fluid]="true" (onClick)="switchMethod('otp')" />
     <div class="bb-form__divider">{{ t().or }}</div>
-    <p-button [label]="t().createAccount" icon="pi pi-user-plus" [outlined]="true" [fluid]="true" routerLink="/signup" />
+    <p-button [label]="t().createAccount" icon="pi pi-user-plus" [outlined]="true" [fluid]="true" (onClick)="createAccount()" />
   </form>
 } @else {
   <form class="bb-form" [formGroup]="otpForm" (ngSubmit)="otpSent() ? verifyOtp() : sendOtp()" novalidate>
@@ -37,7 +48,10 @@
 
     <div class="bb-form__field">
       <label class="bb-form__label" for="mobile">{{ t().mobile }}</label>
-      <input pInputText id="mobile" type="tel" inputmode="tel" formControlName="mobile" autocomplete="tel" [readonly]="otpSent()" />
+      <div class="bb-input">
+        <i class="pi pi-phone" aria-hidden="true"></i>
+        <input pInputText id="mobile" type="tel" inputmode="tel" formControlName="mobile" autocomplete="tel" [readonly]="otpSent()" />
+      </div>
       @if (otpForm.controls.mobile.touched && otpForm.controls.mobile.invalid) {
         <small class="bb-form__error" role="alert">
           {{ otpForm.controls.mobile.hasError('required') ? t().errRequired : t().errMobile }}
@@ -48,7 +62,10 @@
     @if (otpSent()) {
       <div class="bb-form__field">
         <label class="bb-form__label" for="otp">{{ t().otpCode }}</label>
-        <input pInputText id="otp" type="text" inputmode="numeric" maxlength="6" formControlName="otp" autocomplete="one-time-code" />
+        <div class="bb-input">
+          <i class="pi pi-key" aria-hidden="true"></i>
+          <input pInputText id="otp" type="text" inputmode="numeric" maxlength="6" formControlName="otp" autocomplete="one-time-code" />
+        </div>
         @if (otpForm.controls.otp.touched && otpForm.controls.otp.invalid) {
           <small class="bb-form__error" role="alert">{{ t().errOtp }}</small>
         }
@@ -57,6 +74,5 @@
     }
 
     <p-button type="submit" [label]="otpSent() ? t().verifyOtp : t().sendOtp" [loading]="submitting()" [fluid]="true" />
-    <p-button [label]="t().usePassword" icon="pi pi-lock" severity="secondary" [outlined]="true" [fluid]="true" (onClick)="switchMethod('password')" />
   </form>
 }

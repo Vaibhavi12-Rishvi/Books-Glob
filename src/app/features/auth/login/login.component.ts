@@ -3,17 +3,20 @@ import { FormBuilder, ReactiveFormsModule, Validators } from '@angular/forms';
 import { Router, RouterLink } from '@angular/router';
 import { Button } from 'primeng/button';
 import { InputText } from 'primeng/inputtext';
-import { Password } from 'primeng/password';
 import { finalize } from 'rxjs';
 import { AccountService } from '../../../core/services/account.service';
 import { LanguageService } from '../../../core/services/language.service';
 import { NotificationService } from '../../../core/services/notification.service';
 import { identifierValidator, mobileValidator } from '../../../core/utils/auth-validators.util';
+import { LoginMethod } from '../../../models/auth.model';
+import { PasswordInputComponent } from '../../../shared/components/password-input/password-input.component';
 
+/** Parent sign-in, with either a password or a one-time code sent to the mobile. */
 @Component({
   selector: 'app-login',
-  imports: [ReactiveFormsModule, RouterLink, Button, InputText, Password],
+  imports: [ReactiveFormsModule, RouterLink, Button, InputText, PasswordInputComponent],
   templateUrl: './login.component.html',
+  styleUrl: './login.component.scss',
 })
 export class LoginComponent {
   private readonly fb = inject(FormBuilder);
@@ -22,7 +25,7 @@ export class LoginComponent {
   private readonly notify = inject(NotificationService);
   readonly t = inject(LanguageService).t;
 
-  readonly method = signal<'password' | 'otp'>('password');
+  readonly method = signal<LoginMethod>('password');
   readonly otpSent = signal(false);
   readonly submitting = signal(false);
 
@@ -37,7 +40,12 @@ export class LoginComponent {
     otp: ['', [Validators.required, Validators.pattern(/^\d{6}$/)]],
   });
 
-  switchMethod(method: 'password' | 'otp'): void {
+  createAccount(): void {
+    void this.router.navigate(['/signup']);
+  }
+
+  /** Switching method always restarts the OTP steps from the beginning. */
+  switchMethod(method: LoginMethod): void {
     this.method.set(method);
     this.otpSent.set(false);
     this.otpForm.reset();

@@ -4,19 +4,20 @@ import { Router, RouterLink } from '@angular/router';
 import { Button } from 'primeng/button';
 import { Dialog } from 'primeng/dialog';
 import { InputText } from 'primeng/inputtext';
-import { Password } from 'primeng/password';
 import { Textarea } from 'primeng/textarea';
 import { finalize } from 'rxjs';
 import { AccountService } from '../../../core/services/account.service';
 import { LanguageService } from '../../../core/services/language.service';
 import { NotificationService } from '../../../core/services/notification.service';
 import { mobileValidator, passwordsMatchValidator } from '../../../core/utils/auth-validators.util';
-import { BookIntent } from '../../../models/auth.model';
+import { BookIntent, IntentOption, LegalDocument } from '../../../models/auth.model';
 import { Language } from '../../../models/language.model';
+import { PasswordInputComponent } from '../../../shared/components/password-input/password-input.component';
 
+/** New parent registration. */
 @Component({
   selector: 'app-signup',
-  imports: [ReactiveFormsModule, RouterLink, Button, Dialog, InputText, Password, Textarea],
+  imports: [ReactiveFormsModule, RouterLink, Button, Dialog, InputText, PasswordInputComponent, Textarea],
   templateUrl: './signup.component.html',
   styleUrl: './signup.component.scss',
 })
@@ -31,9 +32,9 @@ export class SignupComponent {
 
   readonly submitting = signal(false);
   /** Title of the legal document being shown, or null when the dialog is closed. */
-  readonly legal = signal<'terms' | 'privacy' | null>(null);
+  readonly legal = signal<LegalDocument | null>(null);
 
-  readonly intents = computed<{ value: BookIntent; icon: string; label: string }[]>(() => [
+  readonly intents = computed<IntentOption[]>(() => [
     { value: 'donate', icon: 'pi pi-gift', label: this.t().intentDonate },
     { value: 'sell', icon: 'pi pi-tag', label: this.t().intentSell },
     { value: 'buy', icon: 'pi pi-shopping-bag', label: this.t().intentBuy },
@@ -64,6 +65,7 @@ export class SignupComponent {
     });
   }
 
+  /** True once a field has been visited and still has an error. */
   invalid(name: keyof typeof this.form.controls): boolean {
     const control = this.form.controls[name];
     return control.touched && control.invalid;
@@ -75,7 +77,7 @@ export class SignupComponent {
       this.form.markAllAsTouched();
       // The form is long on phones: bring the first problem into view.
       this.host.nativeElement
-        .querySelector<HTMLElement>('input.ng-invalid, textarea.ng-invalid, p-password.ng-invalid input')
+        .querySelector<HTMLElement>('input.ng-invalid, textarea.ng-invalid, app-password-input.ng-invalid input')
         ?.focus();
       return;
     }

@@ -3,15 +3,16 @@ import { FormBuilder, ReactiveFormsModule, Validators } from '@angular/forms';
 import { Router, RouterLink } from '@angular/router';
 import { Button } from 'primeng/button';
 import { InputText } from 'primeng/inputtext';
-import { Password } from 'primeng/password';
 import { finalize } from 'rxjs';
 import { AccountService } from '../../../core/services/account.service';
 import { LanguageService } from '../../../core/services/language.service';
 import { NotificationService } from '../../../core/services/notification.service';
+import { PasswordInputComponent } from '../../../shared/components/password-input/password-input.component';
 
+/** Sign-in for the BookBridge team. */
 @Component({
   selector: 'app-admin-login',
-  imports: [ReactiveFormsModule, RouterLink, Button, InputText, Password],
+  imports: [ReactiveFormsModule, RouterLink, Button, InputText, PasswordInputComponent],
   templateUrl: './admin-login.component.html',
   styleUrl: './admin-login.component.scss',
 })

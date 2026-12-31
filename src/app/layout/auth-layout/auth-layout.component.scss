@@ -30,7 +30,7 @@
     position: sticky;
     top: var(--auth-bar-h);
     height: calc(100dvh - var(--auth-bar-h));
-    overflow-y: auto;
+    overflow: hidden;
     background: linear-gradient(160deg, var(--bb-cream), color-mix(in srgb, var(--bb-sage) 45%, var(--bb-cream)));
     view-transition-name: bb-showcase;
   }
@@ -55,8 +55,19 @@
   &__title { margin: 0; font-family: var(--bb-font-heading); font-size: clamp(1.45rem, 2vw, 1.75rem); line-height: 1.35; text-wrap: balance; color: var(--bb-forest); }
   &__subtitle { margin: 6px 0 0; }
 
-  &__tabs { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; margin-bottom: 24px; padding: 6px; border-radius: 18px; background: var(--bb-cream); }
+  &__view { view-transition-name: bb-view; }
+  &__safety { display: flex; align-items: center; justify-content: center; gap: 8px; margin: 22px 0 0; font-size: 0.92rem; text-align: center; }
+  &__safety i { color: var(--bb-gold); }
+
+  &__thumb { position: absolute; top: 6px; bottom: 6px; left: 6px; width: calc(50% - 9px); border-radius: 14px; background: var(--bb-forest); transition: transform 0.4s cubic-bezier(0.3, 1.2, 0.4, 1); }
+  /* No thumb on screens that belong to neither tab (signup, forgot password). */
+  &__thumb { opacity: 0; }
+  &__tabs:has(&__tab--active) &__thumb { opacity: 1; }
+  &__tabs:has(&__tab:last-child.auth__tab--active) &__thumb { transform: translateX(calc(100% + 6px)); }
+
+  &__tabs { position: relative; display: grid; grid-template-columns: 1fr 1fr; gap: 6px; margin-bottom: 24px; padding: 6px; border-radius: 18px; background: var(--bb-cream); }
   &__tab {
+    position: relative;
     display: flex;
     align-items: center;
     justify-content: center;
@@ -69,7 +80,7 @@
     text-decoration: none;
     transition: background-color 0.25s, color 0.25s;
   }
-  &__tab--active { background: var(--bb-forest); color: var(--bb-white); }
+  &__tab--active { color: var(--bb-white); }
 }
 
 /* Short laptop screens: keep the sign-in button above the fold. */
@@ -88,7 +99,14 @@
   .auth__showcase { position: static; height: auto; }
 }
 
-@include bp.respond-down(bp.$bp-sm-lg) {
-  .auth__main { padding: 0; }
-  .auth__card { border: 0; border-radius: 0; box-shadow: none; }
+/* Phones: the form is a sheet that slides up over the hero. */
+@include bp.respond-down(bp.$bp-md - 1px) {
+  .auth__main { position: relative; margin-top: -24px; padding: 0; }
+  .auth__card {
+    max-width: none;
+    padding: 24px 18px 32px;
+    border: 0;
+    border-radius: 28px 28px 0 0;
+    box-shadow: 0 -10px 30px color-mix(in srgb, var(--bb-forest) 14%, transparent);
+  }
 }

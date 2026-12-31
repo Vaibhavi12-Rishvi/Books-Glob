@@ -5,6 +5,7 @@ import { BrandLogoComponent } from '../../shared/components/brand-logo/brand-log
 import { LanguageSwitcherComponent } from '../../shared/components/language-switcher/language-switcher.component';
 import { BrandShowcaseComponent } from './brand-showcase/brand-showcase.component';
 
+/** Frame for the signed-out screens: header, story animation and the form card. */
 @Component({
   selector: 'app-auth-layout',
   imports: [RouterOutlet, RouterLink, RouterLinkActive, BrandShowcaseComponent, BrandLogoComponent, LanguageSwitcherComponent],

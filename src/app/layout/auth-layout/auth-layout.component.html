@@ -16,6 +16,7 @@
       </header>
 
       <nav class="auth__tabs">
+        <span class="auth__thumb" aria-hidden="true"></span>
         <a class="auth__tab" routerLink="/login" routerLinkActive="auth__tab--active" ariaCurrentWhenActive="page">
           <i class="pi pi-user" aria-hidden="true"></i>{{ t().userLogin }}
         </a>
@@ -24,7 +25,11 @@
         </a>
       </nav>
 
-      <router-outlet />
+      <div class="auth__view">
+        <router-outlet />
+      </div>
+
+      <p class="auth__safety"><i class="pi pi-lock" aria-hidden="true"></i>{{ t().safetyTip }}</p>
     </div>
   </main>
 </div>
