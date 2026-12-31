@@ -1,0 +1,36 @@
+@use '../../../../styles/breakpoints' as bp;
+
+:host { display: block; height: 100%; }
+
+/* The whole GIF at full height; a blurred copy of it fills the rest of the panel. */
+.brand {
+  position: relative;
+  height: 100%;
+  overflow: hidden;
+
+  &__backdrop,
+  &__video,
+  &__gif { position: absolute; inset: 0; width: 100%; height: 100%; }
+  &__backdrop { object-fit: cover; filter: blur(28px); transform: scale(1.15); }
+  &__gif { object-fit: contain; }
+}
+
+/* Side by side: the GIF keeps its own shape and its side edges fade into the backdrop. */
+@include bp.respond-up(bp.$bp-lg) {
+  .brand__gif {
+    inset: 0 auto 0 50%;
+    width: auto;
+    max-width: 100%;
+    transform: translateX(-50%);
+    mask-image: linear-gradient(to right, transparent, black 12%, black 88%, transparent);
+  }
+}
+
+/* Stacked layouts: the panel has no height of its own, so size it from the screen. */
+@include bp.respond-down(bp.$bp-lg - 1px) {
+  .brand { height: min(70dvh, 133vw); }
+}
+
+@include bp.respond-down(bp.$bp-md - 1px) {
+  .brand { height: min(56dvh, 133vw); }
+}

@@ -1,0 +1,6 @@
+.ph {
+  display: flex; justify-content: space-between; align-items: center; gap: 16px; margin-bottom: 24px;
+  &__title { margin: 0; font-size: 1.5rem; }
+  &__sub { margin: 4px 0 0; opacity: 0.7; }
+  &__actions { display: flex; gap: 8px; }
+}

@@ -1,0 +1,5 @@
+<div class="switch" role="group" [attr.aria-label]="i18n.t().language" [class.switch--en]="i18n.lang() === 'en'">
+  <span class="switch__thumb" aria-hidden="true"></span>
+  <button type="button" class="switch__option" lang="gu" [attr.aria-pressed]="i18n.lang() === 'gu'" (click)="i18n.use('gu')">ગુજરાતી</button>
+  <button type="button" class="switch__option" lang="en" [attr.aria-pressed]="i18n.lang() === 'en'" (click)="i18n.use('en')">English</button>
+</div>

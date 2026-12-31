@@ -1,0 +1,441 @@
+/* ============================================================
+   App — Global Styles
+   ============================================================ */
+
+/* PrimeNG theme is injected by providePrimeNG() — no CSS import needed */
+@import 'primeicons/primeicons.css';
+
+/* ── CSS custom properties ──────────────────────────────── */
+/* ── BookBridge brand palette (single source of truth) ──── */
+:root {
+  --bb-forest: #244c3b;
+  --bb-forest-deep: #173428;
+  --bb-cream: #f4ebdd;
+  --bb-gold: #d9a441;
+  --bb-sage: #a5b69b;
+  --bb-white: #ffffff;
+  --bb-charcoal: #343b37;
+  --bb-error: #a8322a;
+  --bb-font-heading: 'Playfair Display', 'Noto Sans Gujarati', Georgia, serif;
+  --bb-font-body: 'Inter', 'Noto Sans Gujarati', system-ui, sans-serif;
+}
+
+:root {
+  /* Accent — overridden by ThemeService at runtime via element.style.
+     Defaults mirror the emerald palette's 500/400 shades. */
+  --app-accent: var(--bb-forest);
+  --app-accent-dark: var(--bb-sage);
+  /* Alias: use --app-primary anywhere you want the selected accent */
+  --app-primary: var(--app-accent);
+
+  /* Typography — matches the design system shared with the E-Invoice portal */
+  --font-sans: 'Lato', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  --font-display: 'Lato', system-ui, sans-serif;
+
+  /* Spacing scale */
+  --space-1: 4px; --space-2: 8px; --space-3: 12px; --space-4: 16px;
+  --space-5: 20px; --space-6: 24px; --space-8: 32px; --space-10: 40px;
+  --space-12: 48px; --space-16: 64px;
+
+  /* Layout — must match $sidebar-w/$sidebar-collapsed-w/$topbar-h in
+     shell.scss and $sb-w/$sb-collapsed-w in sidebar.scss */
+  --sidebar-width: 220px;
+  --sidebar-collapsed-width: 64px;
+  --topbar-height: 64px;
+
+  /* Radii */
+  --p-border-radius-xs: 2px;
+  --p-border-radius-sm: 4px;
+  --p-border-radius-md: 6px;
+  --p-border-radius-lg: 8px;
+  --p-border-radius-xl: 12px;
+  --p-border-radius-2xl: 16px;
+  --p-content-border-radius: 6px;
+
+  /* ---------- Light surface (slate) ---------- */
+  color-scheme: light;
+
+  --p-surface-0: #ffffff;
+  --p-surface-50: #f8fafc;
+  --p-surface-100: #f1f5f9;
+  --p-surface-200: #e2e8f0;
+  --p-surface-300: #cbd5e1;
+  --p-surface-400: #94a3b8;
+  --p-surface-500: #64748b;
+  --p-surface-600: #475569;
+  --p-surface-700: #334155;
+  --p-surface-800: #1e293b;
+  --p-surface-900: #0f172a;
+  --p-surface-950: #020617;
+
+  --p-content-border-color: var(--p-surface-200);
+  --p-content-hover-background: var(--p-surface-100);
+  --p-text-color: var(--p-surface-700);
+  --p-text-muted-color: var(--p-surface-500);
+  --p-overlay-background: var(--p-surface-0);
+  --p-overlay-border-color: var(--p-surface-200);
+
+  --app-bg: var(--p-surface-50);
+  --app-card-bg: var(--p-surface-0);
+  --app-topbar-bg: var(--p-surface-0);
+  --app-sidebar-bg: var(--p-surface-0);
+
+  --shadow-sm: 0 1px 2px rgba(15, 23, 42, 0.04), 0 1px 1px rgba(15, 23, 42, 0.03);
+  --shadow-md: 0 3px 5px rgba(15, 23, 42, 0.02), 0 0 2px rgba(15, 23, 42, 0.05), 0 1px 4px rgba(15, 23, 42, 0.08);
+  --shadow-lg: 0 10px 25px rgba(15, 23, 42, 0.08), 0 4px 10px rgba(15, 23, 42, 0.04);
+
+  --p-success-color: #22c55e; --p-success-bg: #f0fdf4;
+  --p-info-color:    #3b82f6; --p-info-bg:    #eff6ff;
+  --p-warn-color:    #f59e0b; --p-warn-bg:    #fffbeb;
+  --p-danger-color:  #ef4444; --p-danger-bg:  #fef2f2;
+  --p-help-color:    #a855f7;
+}
+
+/* ---------- Dark surface (zinc) ---------- */
+.app-dark {
+  color-scheme: dark;
+
+  --p-surface-0: #fafafa;  --p-surface-50: #f4f4f5;   --p-surface-100: #e4e4e7;
+  --p-surface-200: #d4d4d8; --p-surface-300: #a1a1aa;  --p-surface-400: #71717a;
+  --p-surface-500: #52525b; --p-surface-600: #3f3f46;  --p-surface-700: #27272a;
+  --p-surface-800: #18181b; --p-surface-900: #09090b;  --p-surface-950: #050507;
+
+  --p-content-border-color:    var(--p-surface-700);
+  --p-content-hover-background: var(--p-surface-700);
+  --p-text-color:               var(--p-surface-100);
+  --p-text-muted-color:         var(--p-surface-300);
+  --p-overlay-background:       var(--p-surface-800);
+  --p-overlay-border-color:     var(--p-surface-700);
+
+  --app-bg:         var(--p-surface-900);
+  --app-card-bg:    var(--p-surface-800);
+  --app-topbar-bg:  var(--p-surface-800);
+  --app-sidebar-bg: var(--p-surface-800);
+
+  --shadow-sm: 0 1px 2px rgba(0,0,0,0.3);
+  --shadow-md: 0 3px 5px rgba(0,0,0,0.2), 0 0 2px rgba(0,0,0,0.3), 0 1px 4px rgba(0,0,0,0.4);
+  --shadow-lg: 0 10px 25px rgba(0,0,0,0.4), 0 4px 10px rgba(0,0,0,0.3);
+
+  --p-success-color: #4ade80; --p-success-bg: rgba(74,222,128,0.1);
+  --p-info-color:    #60a5fa; --p-info-bg:    rgba(96,165,250,0.1);
+  --p-warn-color:    #fbbf24; --p-warn-bg:    rgba(251,191,36,0.1);
+  --p-danger-color:  #f87171; --p-danger-bg:  rgba(248,113,113,0.1);
+  --p-help-color:    #c084fc;
+}
+
+/* ── Reset & base ───────────────────────────────────────── */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  height: 100%;
+  margin: 0;
+  padding: 0;
+  font-family: var(--font-sans);
+}
+
+body {
+  font-family: var(--font-sans);
+  font-size: 14px;
+  line-height: 1.5;
+  font-variant-numeric: tabular-nums;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  background: var(--app-bg);
+  color: var(--p-text-color);
+  transition:
+    background-color 0.2s,
+    color 0.2s;
+}
+
+/* ── Utilities ──────────────────────────────────────────── */
+/*
+ * Routed pages receive the shell's available content height. Regular pages
+ * can still grow (and use shell scrolling); table pages use this definite
+ * height to keep scrolling inside the data table instead.
+ */
+.shell__main > router-outlet + * {
+  display: block;
+  height: 100%;
+  min-height: 0;
+}
+
+.w-full {
+  width: 100% !important;
+}
+.w-auto {
+  width: auto !important;
+}
+.mt-4 {
+  margin-top: 1rem !important;
+}
+.font-mono {
+  font-family: var(--font-sans);
+}
+
+/* ── Accent → PrimeNG variable sync ─────────────────────────── */
+/* All of these read var(--app-accent), so they follow any          */
+/* palette selection automatically without re-running JS.          */
+:root,
+.app-dark {
+  --app-primary: var(--app-accent);
+
+  /* Buttons */
+  --p-button-primary-background: var(--app-accent);
+  --p-button-primary-border-color: var(--app-accent);
+  --p-button-primary-hover-background: color-mix(in srgb, var(--app-accent) 85%, #000);
+  --p-button-primary-hover-border-color: color-mix(in srgb, var(--app-accent) 85%, #000);
+  --p-button-primary-active-background: color-mix(in srgb, var(--app-accent) 75%, #000);
+  --p-button-primary-active-border-color: color-mix(in srgb, var(--app-accent) 75%, #000);
+  --p-button-primary-focus-ring-color: color-mix(in srgb, var(--app-accent) 35%, transparent);
+
+  /* Checkboxes & Radios */
+  --p-checkbox-checked-background: var(--app-accent);
+  --p-checkbox-checked-border-color: var(--app-accent);
+  --p-checkbox-checked-hover-background: color-mix(in srgb, var(--app-accent) 85%, #000);
+  --p-radiobutton-checked-background: var(--app-accent);
+  --p-radiobutton-checked-border-color: var(--app-accent);
+
+  /* Toggleswitch (dark mode toggle uses this) */
+  --p-toggleswitch-checked-background: var(--app-accent);
+  --p-toggleswitch-checked-hover-background: color-mix(in srgb, var(--app-accent) 85%, #000);
+
+  /* Inputs — focus state */
+  --p-inputtext-focus-border-color: var(--app-accent);
+  --p-select-focus-border-color: var(--app-accent);
+
+  /* Focus ring global */
+  --p-focus-ring-color: color-mix(in srgb, var(--app-accent) 35%, transparent);
+
+  /* Highlight (active item in lists, selects) */
+  --p-highlight-background: color-mix(in srgb, var(--app-accent) 12%, transparent);
+  --p-highlight-color: var(--app-accent);
+
+  /* Paginator selected page */
+  --p-paginator-nav-button-selected-background: var(--app-accent);
+  --p-paginator-nav-button-selected-color: #ffffff;
+  --p-paginator-nav-button-selected-border-color: var(--app-accent);
+
+  /* PrimeNG internal primary token */
+  --p-primary-color: var(--app-accent);
+  --p-primary-contrast-color: #ffffff;
+}
+
+/* ── PrimeNG overrides ──────────────────────────────────── */
+.p-inputtext {
+  border-radius: var(--p-content-border-radius) !important;
+  font-size: 0.875rem !important;
+}
+
+.p-button {
+  border-radius: var(--p-content-border-radius) !important;
+  font-weight: 600 !important;
+}
+
+/* Router links styled as PrimeNG buttons should look like buttons, not
+   underlined browser links (page-header Back actions use this pattern). */
+a.p-button,
+a.p-button:hover,
+a.p-button:focus,
+a.p-button:active {
+  text-decoration: none !important;
+}
+
+.p-checkbox .p-checkbox-box {
+  border-radius: var(--p-border-radius-sm) !important;
+}
+
+/* ── Route view transitions ─────────────────────────────── */
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation-duration: 250ms;
+}
+
+/* ── Scrollbar ──────────────────────────────────────────── */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: color-mix(in srgb, var(--app-accent, #2563eb) 45%, transparent);
+  border-radius: 3px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--app-accent, #2563eb);
+}
+
+/* ── Auth screens (global so they reach PrimeNG internals) ── */
+.bb-auth {
+  color-scheme: light;
+  --p-inputtext-background: var(--bb-white);
+  --p-inputtext-color: var(--bb-charcoal);
+  --p-inputtext-border-color: color-mix(in srgb, var(--bb-sage) 75%, var(--bb-charcoal));
+  --p-inputtext-hover-border-color: var(--bb-forest);
+  --p-inputtext-focus-border-color: var(--bb-forest);
+  --p-textarea-background: var(--bb-white);
+  --p-textarea-color: var(--bb-charcoal);
+  --p-textarea-border-color: color-mix(in srgb, var(--bb-sage) 75%, var(--bb-charcoal));
+  --p-textarea-focus-border-color: var(--bb-forest);
+  /* PrimeNG injects its preset at :root at runtime, so buttons are re-themed here. */
+  --p-primary-color: var(--bb-forest);
+  --p-button-primary-background: var(--bb-forest);
+  --p-button-primary-border-color: var(--bb-forest);
+  --p-button-primary-color: var(--bb-white);
+  --p-button-primary-hover-background: var(--bb-forest-deep);
+  --p-button-primary-hover-border-color: var(--bb-forest-deep);
+  --p-button-primary-hover-color: var(--bb-white);
+  --p-button-primary-active-background: var(--bb-forest-deep);
+  --p-button-primary-active-border-color: var(--bb-forest-deep);
+  --p-button-primary-active-color: var(--bb-white);
+  --p-button-outlined-primary-color: var(--bb-forest);
+  --p-button-outlined-primary-border-color: var(--bb-forest);
+  --p-button-outlined-primary-hover-background: var(--bb-cream);
+  --p-button-outlined-primary-active-background: var(--bb-cream);
+  --p-button-outlined-secondary-color: var(--bb-charcoal);
+  --p-button-outlined-secondary-border-color: var(--bb-sage);
+  --p-button-outlined-secondary-hover-background: var(--bb-cream);
+  --p-button-outlined-secondary-active-background: var(--bb-cream);
+
+  .p-inputtext,
+  .p-textarea {
+    width: 100%;
+    min-height: 52px;
+    padding-inline: 16px;
+    border-radius: 14px !important;
+    font-family: var(--bb-font-body);
+    font-size: 1rem !important;
+    transition: border-color 0.2s, box-shadow 0.2s;
+  }
+  .p-inputtext:enabled:focus,
+  .p-textarea:enabled:focus {
+    box-shadow: 0 0 0 4px color-mix(in srgb, var(--bb-gold) 35%, transparent);
+  }
+  .p-inputtext.ng-invalid.ng-touched,
+  .p-textarea.ng-invalid.ng-touched,
+  app-password-input.ng-invalid.ng-touched .p-inputtext { border-color: var(--bb-error); }
+  .p-textarea { min-height: 96px; padding-block: 12px; resize: vertical; }
+
+  .p-button {
+    min-height: 52px;
+    border-radius: 14px !important;
+    font-size: 1.05rem;
+    transition: transform 0.2s, box-shadow 0.2s, background-color 0.2s;
+  }
+  .p-button:enabled:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 10px 20px color-mix(in srgb, var(--bb-forest) 22%, transparent);
+  }
+}
+
+/* Shared form layout for every auth screen. */
+.bb-form {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  animation: bb-rise 0.45s ease both;
+
+  &__title { margin: 0; font-family: var(--bb-font-heading); font-size: 1.4rem; color: var(--bb-forest); }
+  &__hint { margin: -10px 0 0; }
+  &__field { display: flex; flex-direction: column; gap: 6px; min-width: 0; }
+  &__label { font-weight: 600; }
+  &__error { display: flex; align-items: flex-start; gap: 6px; color: var(--bb-error); font-size: 0.95rem; font-weight: 500; animation: bb-rise 0.25s ease; }
+  &__error::before { content: '!'; display: grid; place-items: center; flex: none; width: 18px; height: 18px; margin-top: 2px; border-radius: 50%; background: var(--bb-error); color: var(--bb-white); font-size: 0.75rem; font-weight: 700; }
+  &__section { display: flex; align-items: center; gap: 10px; margin: 8px 0 0; font-size: 1.05rem; color: var(--bb-forest); }
+  &__section span { display: grid; place-items: center; width: 28px; height: 28px; border-radius: 50%; background: var(--bb-forest); color: var(--bb-white); font-size: 0.85rem; }
+  &__section::after { content: ''; flex: 1; height: 1px; background: color-mix(in srgb, var(--bb-sage) 60%, transparent); }
+  &__success { display: flex; align-items: center; gap: 10px; margin: 0; padding: 14px 16px; border-radius: 14px; background: color-mix(in srgb, var(--bb-sage) 30%, var(--bb-white)); color: var(--bb-forest-deep); font-weight: 600; }
+  &__row { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; }
+  &__check { display: flex; align-items: center; gap: 10px; min-height: 32px; cursor: pointer; }
+  &__check input, &__choice input { width: 20px; height: 20px; flex: none; margin: 0; accent-color: var(--bb-forest); }
+  &__link {
+    padding: 0;
+    border: 0;
+    background: none;
+    color: var(--bb-forest);
+    font: inherit;
+    font-weight: 600;
+    text-decoration: underline;
+    text-underline-offset: 3px;
+    cursor: pointer;
+  }
+  &__divider { display: flex; align-items: center; gap: 12px; color: color-mix(in srgb, var(--bb-charcoal) 70%, var(--bb-white)); }
+  &__divider::before, &__divider::after { content: ''; flex: 1; height: 1px; background: var(--bb-sage); }
+}
+
+.bb-auth :focus-visible { outline: 3px solid var(--bb-gold); outline-offset: 2px; }
+
+@keyframes bb-rise {
+  from { opacity: 0; transform: translateY(14px); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .bb-auth *, .bb-auth *::before, .bb-auth *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+  ::view-transition-old(*), ::view-transition-new(*) { animation: none !important; }
+}
+
+/* ── Brand primary ─────────────────────────────────────────
+   PrimeNG injects its preset at :root when the app starts, so these selectors
+   are deliberately more specific than :root. */
+:root:root {
+  --p-primary-color: var(--bb-forest);
+  --p-primary-contrast-color: var(--bb-white);
+  --p-primary-hover-color: var(--bb-forest-deep);
+  --p-primary-active-color: var(--bb-forest-deep);
+}
+:root.app-dark {
+  --p-primary-color: var(--bb-sage);
+  --p-primary-contrast-color: var(--bb-forest-deep);
+  --p-primary-hover-color: var(--bb-cream);
+  --p-primary-active-color: var(--bb-cream);
+}
+
+/* Input with a leading icon. */
+.bb-input {
+  position: relative;
+
+  > i { position: absolute; top: 18px; left: 17px; z-index: 1; color: var(--bb-sage); pointer-events: none; transition: color 0.2s, transform 0.2s; }
+  &:focus-within > i { color: var(--bb-forest); transform: scale(1.12); }
+  .p-inputtext, .p-textarea { padding-left: 46px; }
+}
+
+/* Two-way choice with a sliding thumb. */
+.bb-segment {
+  position: relative;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  padding: 4px;
+  border: 1px solid color-mix(in srgb, var(--bb-sage) 60%, transparent);
+  border-radius: 16px;
+
+  &__thumb { position: absolute; top: 4px; bottom: 4px; left: 4px; width: calc(50% - 4px); border-radius: 12px; background: var(--bb-cream); box-shadow: inset 0 -3px 0 var(--bb-gold); transition: transform 0.35s cubic-bezier(0.3, 1.2, 0.4, 1); }
+  &--second &__thumb { transform: translateX(100%); }
+  &__option { position: relative; display: flex; align-items: center; justify-content: center; gap: 8px; min-height: 44px; border: 0; border-radius: 12px; background: none; color: var(--bb-charcoal); font: 600 1rem var(--bb-font-body); cursor: pointer; }
+}
+
+/* Button press and shine. */
+.bb-auth .p-button { position: relative; overflow: hidden; }
+.bb-auth .p-button:enabled:active { transform: translateY(0) scale(0.98); }
+.bb-auth .p-button[type='submit']::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(105deg, transparent 35%, color-mix(in srgb, var(--bb-white) 28%, transparent) 50%, transparent 65%);
+  transform: translateX(-110%);
+}
+.bb-auth .p-button[type='submit']:enabled:hover::after { transform: translateX(110%); transition: transform 0.7s ease; }
+
+/* Screen-to-screen transition inside the card. */
+::view-transition-old(bb-view) { animation: bb-leave 0.2s ease both; }
+::view-transition-new(bb-view) { animation: bb-enter 0.35s ease 0.1s both; }
+@keyframes bb-leave { to { opacity: 0; transform: translateX(-24px); } }
+@keyframes bb-enter { from { opacity: 0; transform: translateX(24px); } }

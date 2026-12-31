@@ -1,0 +1,51 @@
+// ============================================================
+// Shared responsive breakpoints — single source of truth.
+//
+// Import with a relative path from wherever you are, e.g.:
+//   @import '../../../styles/breakpoints';   (from src/app/layout/shell/)
+// Files already inside src/styles/ can just do @import 'breakpoints';
+//
+// Values match the project's target device tiers:
+//   xs   320px  — small phones
+//   sm   375px  — standard phones
+//   md-  425px  — large phones
+//   md   768px  — tablets / mobile-nav cutover
+//   lg   992px  — small laptops
+//   xl   1200px — laptops (primary breakpoint)
+//   xxl  1366px — common laptop width
+//   xxxl 1440px — large laptop / small desktop
+//   4k-  1536px — large desktop
+//   uhd  1920px — full HD desktop
+// ============================================================
+
+$bp-xs: 320px;
+$bp-sm: 375px;
+$bp-sm-lg: 425px;
+$bp-md: 768px;
+$bp-lg: 992px;
+$bp-xl: 1200px;
+$bp-xxl: 1366px;
+$bp-xxxl: 1440px;
+$bp-xxxl-2: 1536px;
+$bp-uhd: 1920px;
+
+/// Applies @content at and below the given breakpoint.
+@mixin respond-down($breakpoint) {
+  @media (max-width: $breakpoint) {
+    @content;
+  }
+}
+
+/// Applies @content at and above the given breakpoint.
+@mixin respond-up($breakpoint) {
+  @media (min-width: $breakpoint) {
+    @content;
+  }
+}
+
+/// Applies @content strictly between two breakpoints.
+@mixin respond-between($min, $max) {
+  @media (min-width: $min) and (max-width: $max) {
+    @content;
+  }
+}

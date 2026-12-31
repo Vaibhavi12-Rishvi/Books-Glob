@@ -1,0 +1,15 @@
+// Fades in after 150ms so fast requests never flash a spinner.
+.app-loader {
+  position: fixed;
+  inset: 0;
+  z-index: 2000;
+  display: grid;
+  place-items: center;
+  background: color-mix(in srgb, var(--p-surface-900) 25%, transparent);
+  opacity: 0;
+  animation: app-loader-in 0.15s ease-out 0.15s forwards;
+}
+
+@keyframes app-loader-in {
+  to { opacity: 1; }
+}

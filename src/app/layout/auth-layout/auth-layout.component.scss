@@ -1,0 +1,112 @@
+@use '../../../styles/breakpoints' as bp;
+
+.auth {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  grid-template-rows: var(--auth-bar-h) 1fr;
+  min-height: 100dvh;
+  --auth-bar-h: 68px;
+  background: var(--bb-white);
+  color: var(--bb-charcoal);
+  font-family: var(--bb-font-body);
+  font-size: 1rem;
+
+  &__bar {
+    position: sticky;
+    top: 0;
+    z-index: 10;
+    grid-column: 1 / -1;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    padding: 0 clamp(12px, 3vw, 40px);
+    border-bottom: 1px solid color-mix(in srgb, var(--bb-sage) 45%, transparent);
+    background: var(--bb-white);
+    view-transition-name: bb-bar;
+  }
+
+  &__showcase {
+    position: sticky;
+    top: var(--auth-bar-h);
+    height: calc(100dvh - var(--auth-bar-h));
+    overflow: hidden;
+    background: linear-gradient(160deg, var(--bb-cream), color-mix(in srgb, var(--bb-sage) 45%, var(--bb-cream)));
+    view-transition-name: bb-showcase;
+  }
+
+  &__main { display: flex; padding: clamp(16px, 4vw, 48px); }
+
+  &__card {
+    width: 100%;
+    max-width: 500px;
+    margin: auto;
+    padding: clamp(20px, 3vw, 40px);
+    border: 1px solid color-mix(in srgb, var(--bb-sage) 45%, transparent);
+    border-radius: 28px;
+    background: var(--bb-white);
+    box-shadow: 0 24px 60px color-mix(in srgb, var(--bb-forest) 12%, transparent);
+  }
+  /* Two identical animations with different names: switching language restarts the fade. */
+  &__card--gu > * { animation: fade-gu 0.45s ease; }
+  &__card--en > * { animation: fade-en 0.45s ease; }
+
+  &__header { margin: 0 0 20px; }
+  &__title { margin: 0; font-family: var(--bb-font-heading); font-size: clamp(1.45rem, 2vw, 1.75rem); line-height: 1.35; text-wrap: balance; color: var(--bb-forest); }
+  &__subtitle { margin: 6px 0 0; }
+
+  &__view { view-transition-name: bb-view; }
+  &__safety { display: flex; align-items: center; justify-content: center; gap: 8px; margin: 22px 0 0; font-size: 0.92rem; text-align: center; }
+  &__safety i { color: var(--bb-gold); }
+
+  &__thumb { position: absolute; top: 6px; bottom: 6px; left: 6px; width: calc(50% - 9px); border-radius: 14px; background: var(--bb-forest); transition: transform 0.4s cubic-bezier(0.3, 1.2, 0.4, 1); }
+  /* No thumb on screens that belong to neither tab (signup, forgot password). */
+  &__thumb { opacity: 0; }
+  &__tabs:has(&__tab--active) &__thumb { opacity: 1; }
+  &__tabs:has(&__tab:last-child.auth__tab--active) &__thumb { transform: translateX(calc(100% + 6px)); }
+
+  &__tabs { position: relative; display: grid; grid-template-columns: 1fr 1fr; gap: 6px; margin-bottom: 24px; padding: 6px; border-radius: 18px; background: var(--bb-cream); }
+  &__tab {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    min-height: 46px;
+    border-radius: 14px;
+    color: var(--bb-charcoal);
+    font-weight: 600;
+    text-align: center;
+    text-decoration: none;
+    transition: background-color 0.25s, color 0.25s;
+  }
+  &__tab--active { color: var(--bb-white); }
+}
+
+/* Short laptop screens: keep the sign-in button above the fold. */
+@media (min-width: bp.$bp-lg) and (max-height: 820px) {
+  .auth__main { padding-block: 16px; }
+  .auth__card { padding-block: 20px; }
+  .auth__header { margin: 0 0 12px; }
+  .auth__tabs { margin-bottom: 16px; }
+}
+
+@keyframes fade-gu { from { opacity: 0.2; } }
+@keyframes fade-en { from { opacity: 0.2; } }
+
+@include bp.respond-down(bp.$bp-lg - 1px) {
+  .auth { grid-template-columns: minmax(0, 1fr); align-content: start; }
+  .auth__showcase { position: static; height: auto; }
+}
+
+/* Phones: the form is a sheet that slides up over the hero. */
+@include bp.respond-down(bp.$bp-md - 1px) {
+  .auth__main { position: relative; margin-top: -24px; padding: 0; }
+  .auth__card {
+    max-width: none;
+    padding: 24px 18px 32px;
+    border: 0;
+    border-radius: 28px 28px 0 0;
+    box-shadow: 0 -10px 30px color-mix(in srgb, var(--bb-forest) 14%, transparent);
+  }
+}

@@ -1,0 +1,12 @@
+<div class="brand">
+  <!-- Decorative blurred copy that fills the space around the portrait animation. -->
+  <picture>
+    <source media="(prefers-reduced-motion: reduce)" [srcset]="poster" />
+    <img class="brand__backdrop" [src]="animation" alt="" />
+  </picture>
+
+  <picture class="brand__video">
+    <source media="(prefers-reduced-motion: reduce)" [srcset]="poster" />
+    <img class="brand__gif" [src]="animation" width="380" height="507" [alt]="t().heroAlt" />
+  </picture>
+</div>

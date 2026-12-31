@@ -1,0 +1,6 @@
+<header class="error__bar"><app-language-switcher /></header>
+<main class="error">
+  <h1 class="error__code">{{ data['code'] }}</h1>
+  <p>{{ t()[message] }}</p>
+  <a routerLink="/"><p-button [label]="t().backHome" /></a>
+</main>

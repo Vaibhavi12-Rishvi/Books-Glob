@@ -1,0 +1,35 @@
+<div class="auth bb-auth">
+  <header class="auth__bar">
+    <app-brand-logo />
+    <app-language-switcher />
+  </header>
+
+  <aside class="auth__showcase">
+    <app-brand-showcase />
+  </aside>
+
+  <main class="auth__main">
+    <div class="auth__card" [class.auth__card--gu]="i18n.lang() === 'gu'" [class.auth__card--en]="i18n.lang() === 'en'">
+      <header class="auth__header">
+        <h1 class="auth__title">{{ t().welcome }}</h1>
+        <p class="auth__subtitle">{{ t().welcomeSub }}</p>
+      </header>
+
+      <nav class="auth__tabs">
+        <span class="auth__thumb" aria-hidden="true"></span>
+        <a class="auth__tab" routerLink="/login" routerLinkActive="auth__tab--active" ariaCurrentWhenActive="page">
+          <i class="pi pi-user" aria-hidden="true"></i>{{ t().userLogin }}
+        </a>
+        <a class="auth__tab" routerLink="/admin/login" routerLinkActive="auth__tab--active" ariaCurrentWhenActive="page">
+          <i class="pi pi-shield" aria-hidden="true"></i>{{ t().adminLogin }}
+        </a>
+      </nav>
+
+      <div class="auth__view">
+        <router-outlet />
+      </div>
+
+      <p class="auth__safety"><i class="pi pi-lock" aria-hidden="true"></i>{{ t().safetyTip }}</p>
+    </div>
+  </main>
+</div>

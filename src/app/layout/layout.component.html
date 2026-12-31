@@ -1,0 +1,7 @@
+<div class="shell" [class.shell--collapsed]="layout.sidebarCollapsed()">
+  <app-sidebar />
+  <div class="shell__body">
+    <app-topbar />
+    <main class="shell__main"><router-outlet /></main>
+  </div>
+</div>
