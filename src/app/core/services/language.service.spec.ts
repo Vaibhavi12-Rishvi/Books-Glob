@@ -11,7 +11,7 @@ describe('LanguageService', () => {
   it('switches and remembers the language', () => {
     const service = TestBed.inject(LanguageService);
     service.use('en');
-    expect(service.t().signIn).toBe('Sign In');
+    expect(service.t().signIn).toBe('Login');
     expect(localStorage.getItem('app_language')).toBe('en');
   });
 });

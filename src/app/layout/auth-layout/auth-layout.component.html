@@ -1,35 +1,54 @@
 <div class="auth bb-auth">
-  <header class="auth__bar">
-    <app-brand-logo />
-    <app-language-switcher />
-  </header>
-
-  <aside class="auth__showcase">
-    <app-brand-showcase />
-  </aside>
+  <div class="auth__scene">
+    <app-auth-visual />
+  </div>
 
   <main class="auth__main">
-    <div class="auth__card" [class.auth__card--gu]="i18n.lang() === 'gu'" [class.auth__card--en]="i18n.lang() === 'en'">
-      <header class="auth__header">
-        <h1 class="auth__title">{{ t().welcome }}</h1>
-        <p class="auth__subtitle">{{ t().welcomeSub }}</p>
-      </header>
+    <div class="auth__lang">
+      <i class="pi pi-globe" aria-hidden="true"></i>
+      <p-select
+        [options]="languages"
+        optionLabel="label"
+        optionValue="value"
+        [ngModel]="i18n.lang()"
+        (ngModelChange)="i18n.use($event)"
+        [ariaLabel]="t().language"
+      />
+    </div>
 
-      <nav class="auth__tabs">
-        <span class="auth__thumb" aria-hidden="true"></span>
-        <a class="auth__tab" routerLink="/login" routerLinkActive="auth__tab--active" ariaCurrentWhenActive="page">
-          <i class="pi pi-user" aria-hidden="true"></i>{{ t().userLogin }}
-        </a>
-        <a class="auth__tab" routerLink="/admin/login" routerLinkActive="auth__tab--active" ariaCurrentWhenActive="page">
-          <i class="pi pi-shield" aria-hidden="true"></i>{{ t().adminLogin }}
-        </a>
-      </nav>
+    <div class="auth__card">
+      <img class="auth__leaves" src="auth/leaves.webp" width="256" height="194" alt="" />
 
-      <div class="auth__view">
-        <router-outlet />
+      <div class="auth__panel" [class.auth__panel--gu]="i18n.lang() === 'gu'" [class.auth__panel--en]="i18n.lang() === 'en'">
+        <!-- Card outline: two shaped ends and a stretchable middle, so it keeps its shape at any height. -->
+        <div class="auth__shape" aria-hidden="true">
+          <svg class="auth__cap auth__cap--top" viewBox="0 0 540 130" preserveAspectRatio="none">
+            <path class="auth__fill" d="M0 130V78C0 25 18 1 63 0C230-1 380 2 483 12C525 20 540 50 540 120V130Z" />
+            <path class="auth__stripe" d="M0 130V78C0 25 18 1 63 0C230-1 380 2 483 12C525 20 540 50 540 120V130" />
+          </svg>
+          <span class="auth__middle"></span>
+          <svg class="auth__cap auth__cap--bottom" viewBox="0 0 540 84" preserveAspectRatio="none">
+            <path class="auth__fill" d="M540 0V13C540 55 522 77 483 78C350 83 200 83 58 77C18 73 0 50 0 8V0Z" />
+            <path class="auth__stripe" d="M540 0V13C540 55 522 77 483 78C350 83 200 83 58 77C18 73 0 50 0 8V0" />
+          </svg>
+        </div>
+
+        <nav class="auth__tabs">
+          <span class="auth__thumb" aria-hidden="true"></span>
+          <a class="auth__tab" routerLink="/login" routerLinkActive="auth__tab--active" ariaCurrentWhenActive="page">
+            <i class="pi pi-user" aria-hidden="true"></i>{{ t().tabLogin }}
+          </a>
+          <a class="auth__tab" routerLink="/signup" routerLinkActive="auth__tab--active" ariaCurrentWhenActive="page">
+            <i class="pi pi-pen-to-square" aria-hidden="true"></i>{{ t().tabSignup }}
+          </a>
+        </nav>
+
+        <div class="auth__view">
+          <router-outlet />
+        </div>
       </div>
 
-      <p class="auth__safety"><i class="pi pi-lock" aria-hidden="true"></i>{{ t().safetyTip }}</p>
+      <a class="auth__admin" routerLink="/admin/login">{{ t().adminLogin }}</a>
     </div>
   </main>
 </div>

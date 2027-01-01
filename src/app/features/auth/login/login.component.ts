@@ -8,7 +8,7 @@ import { AccountService } from '../../../core/services/account.service';
 import { LanguageService } from '../../../core/services/language.service';
 import { NotificationService } from '../../../core/services/notification.service';
 import { identifierValidator, mobileValidator } from '../../../core/utils/auth-validators.util';
-import { LoginMethod } from '../../../models/auth.model';
+import { LoginMethod, SocialProvider, SocialProviderOption } from '../../../models/auth.model';
 import { PasswordInputComponent } from '../../../shared/components/password-input/password-input.component';
 
 /** Parent sign-in, with either a password or a one-time code sent to the mobile. */
@@ -25,6 +25,12 @@ export class LoginComponent {
   private readonly notify = inject(NotificationService);
   readonly t = inject(LanguageService).t;
 
+  readonly providers: SocialProviderOption[] = [
+    { id: 'google', name: 'Google', icon: 'pi pi-google' },
+    { id: 'microsoft', name: 'Microsoft', icon: 'pi pi-microsoft' },
+    { id: 'apple', name: 'Apple', icon: 'pi pi-apple' },
+  ];
+
   readonly method = signal<LoginMethod>('password');
   readonly otpSent = signal(false);
   readonly submitting = signal(false);
@@ -40,8 +46,8 @@ export class LoginComponent {
     otp: ['', [Validators.required, Validators.pattern(/^\d{6}$/)]],
   });
 
-  createAccount(): void {
-    void this.router.navigate(['/signup']);
+  social(provider: SocialProvider): void {
+    this.account.socialLogin(provider).subscribe();
   }
 
   /** Switching method always restarts the OTP steps from the beginning. */

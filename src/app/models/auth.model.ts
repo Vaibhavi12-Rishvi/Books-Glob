@@ -29,3 +29,12 @@ export interface IntentOption {
   icon: string;
   label: string;
 }
+
+export type SocialProvider = 'google' | 'microsoft' | 'apple';
+
+export interface SocialProviderOption {
+  id: SocialProvider;
+  /** Brand name, not translated. */
+  name: string;
+  icon: string;
+}

@@ -1,0 +1,132 @@
+@use 'sass:math';
+@use '../../../../styles/breakpoints' as bp;
+
+$particles: 18;
+
+/* Every measurement is in --u: one pixel of the 1672 x 941 design. */
+:host { display: block; height: 100%; overflow: hidden; }
+
+.scene {
+  position: relative;
+  height: 100%;
+  color: var(--bb-ivory);
+
+  /* Covers the screen like `object-fit: cover`, so sprites can be placed in percentages. */
+  &__art {
+    position: absolute;
+    width: max(100vw, 100dvh * 1672 / 941);
+    aspect-ratio: 1672 / 941;
+    left: calc((100vw - max(100vw, 100dvh * 1672 / 941)) * 0.3);
+    top: calc((100dvh - max(100vw, 100dvh * 1672 / 941) * 941 / 1672) * 0.5);
+  }
+  &__picture { display: block; width: 100%; height: 100%; }
+  &__glow {
+    position: absolute;
+    left: 22%;
+    top: 76%;
+    width: 24%;
+    height: 14%;
+    border-radius: 50%;
+    background: radial-gradient(closest-side, color-mix(in srgb, var(--bb-gold) 75%, transparent), transparent);
+    mix-blend-mode: screen;
+    animation: glow 4.5s ease-in-out infinite alternate;
+  }
+  &__book { position: absolute; animation: float 7s ease-in-out infinite alternate; }
+  &__book:nth-of-type(2) { left: 42.823%; top: 19.447%; width: 3.828%; animation-duration: 6s; animation-delay: -0s; }
+  &__book:nth-of-type(3) { left: 50.598%; top: 17.641%; width: 5.622%; animation-duration: 8s; animation-delay: -1s; }
+  &__book:nth-of-type(4) { left: 25.000%; top: 39.532%; width: 5.502%; animation-duration: 7s; animation-delay: -2s; }
+  &__book:nth-of-type(5) { left: 50.897%; top: 47.928%; width: 5.443%; animation-duration: 9s; animation-delay: -3s; }
+  &__book:nth-of-type(6) { left: 47.368%; top: 58.767%; width: 5.562%; animation-duration: 6.5s; animation-delay: -4s; }
+  &__book:nth-of-type(7) { left: 54.007%; top: 66.100%; width: 5.144%; animation-duration: 7.5s; animation-delay: -5s; }
+
+  &__particles { position: absolute; inset: 0 45% 20% 8%; pointer-events: none; }
+  &__particle {
+    position: absolute;
+    width: 3px;
+    height: 3px;
+    border-radius: 50%;
+    background: var(--bb-gold);
+    box-shadow: 0 0 9px 3px color-mix(in srgb, var(--bb-gold) 60%, transparent);
+    opacity: 0;
+    animation: rise 11s linear infinite;
+  }
+
+  &__brand {
+    position: absolute;
+    top: calc(40 * var(--u));
+    left: calc(50 * var(--u));
+    display: flex;
+    align-items: center;
+    gap: calc(18 * var(--u));
+  }
+  &__mark { width: calc(82 * var(--u)); height: auto; }
+  &__name { margin: 0; font-family: var(--bb-font-heading); font-size: calc(36 * var(--u)); font-weight: 700; line-height: 1.2; }
+  &__motto { margin: 0; font-size: calc(17 * var(--u)); opacity: 0.85; }
+
+  &__copy { position: absolute; top: calc(196 * var(--u)); left: calc(87 * var(--u)); text-shadow: 0 2px 18px var(--bb-forest-deep); }
+  &__headline { margin: 0; font-family: var(--bb-font-heading); font-size: calc(52 * var(--u)); font-weight: 700; line-height: 1.14; white-space: nowrap; }
+  &__headline span { display: block; }
+  &__accent { font-style: normal; color: var(--bb-gold); }
+  &__tagline { margin: calc(16 * var(--u)) 0 0; font-size: calc(27 * var(--u)); }
+  &__tagline::after { content: ''; display: block; width: calc(84 * var(--u)); height: calc(4 * var(--u)); margin-top: calc(14 * var(--u)); border-radius: 2px; background: var(--bb-gold); }
+
+  &__features { position: absolute; top: calc(426 * var(--u)); left: calc(91 * var(--u)); display: flex; flex-direction: column; gap: calc(14 * var(--u)); margin: 0; padding: 0; list-style: none; }
+  &__feature {
+    display: flex;
+    align-items: center;
+    gap: calc(18 * var(--u));
+    width: calc(220 * var(--u));
+    min-height: calc(66 * var(--u));
+    padding: calc(8 * var(--u)) calc(16 * var(--u)) calc(8 * var(--u)) calc(26 * var(--u));
+    border: 1px solid color-mix(in srgb, var(--bb-ivory) 16%, transparent);
+    border-radius: calc(22 * var(--u));
+    background: color-mix(in srgb, var(--bb-forest-deep) 55%, transparent);
+    font-size: calc(15.5 * var(--u));
+    font-weight: 600;
+    line-height: 1.4;
+    animation: slide-in 0.7s ease both;
+    transition: border-color 0.25s;
+  }
+  &__feature:hover { border-color: var(--bb-gold); }
+  &__feature:nth-child(2) { margin-left: calc(28 * var(--u)); animation-delay: 0.12s; }
+  &__feature:nth-child(3) { margin-left: calc(53 * var(--u)); animation-delay: 0.24s; }
+  &__feature i { font-size: calc(30 * var(--u)); color: var(--bb-gold); }
+  &__icon { flex: none; width: calc(34 * var(--u)); fill: var(--bb-gold); }
+
+  &__scroll {
+    position: absolute;
+    bottom: calc(39 * var(--u));
+    left: calc(60 * var(--u));
+    display: flex;
+    align-items: center;
+    gap: calc(17 * var(--u));
+    margin: 0;
+    font-size: calc(16 * var(--u));
+  }
+  &__scroll i { animation: nudge 1.8s ease-in-out infinite; }
+  &__mouse { width: calc(26 * var(--u)); height: calc(38 * var(--u)); border: 2px solid currentcolor; border-radius: 99px; background: linear-gradient(currentcolor, currentcolor) center 22% / 2px 22% no-repeat; }
+}
+
+@for $i from 0 through $particles - 1 {
+  .scene__particle:nth-of-type(#{$i + 1}) {
+    left: math.percentage(math.div(($i * 37) % 100, 100));
+    top: math.percentage(math.div(30 + ($i * 23) % 65, 100));
+    animation-delay: -(($i * 13) % 11) * 1s;
+  }
+}
+
+@keyframes glow { from { opacity: 0.25; scale: 0.92; } to { opacity: 0.8; scale: 1.08; } }
+@keyframes float { to { translate: 0 -9px; } }
+@keyframes rise { 20%, 60% { opacity: 0.85; } to { opacity: 0; transform: translate(30px, -160px); } }
+@keyframes slide-in { from { opacity: 0; translate: -24px 0; } }
+@keyframes nudge { 50% { translate: 0 5px; } }
+
+/* Tablets and phones: a header cut from the artwork, centred on the child. */
+@include bp.respond-down(bp.$bp-lg - 1px) {
+  .scene__art { width: max(190vw, 640px); left: calc(50vw - max(190vw, 640px) * 0.36); top: calc(max(190vw, 640px) * -0.11); }
+  .scene__copy, .scene__features, .scene__scroll { display: none; }
+  .scene__brand { top: 14px; left: 14px; gap: 8px; }
+  .scene__mark { width: 40px; }
+  .scene__name { font-size: 20px; }
+  .scene__motto { font-size: 11px; }
+}

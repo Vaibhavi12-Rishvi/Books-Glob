@@ -1,18 +1,25 @@
 import { Component, inject } from '@angular/core';
+import { FormsModule } from '@angular/forms';
 import { RouterLink, RouterLinkActive, RouterOutlet } from '@angular/router';
+import { Select } from 'primeng/select';
 import { LanguageService } from '../../core/services/language.service';
-import { BrandLogoComponent } from '../../shared/components/brand-logo/brand-logo.component';
-import { LanguageSwitcherComponent } from '../../shared/components/language-switcher/language-switcher.component';
-import { BrandShowcaseComponent } from './brand-showcase/brand-showcase.component';
+import { LanguageOption } from '../../models/language.model';
+import { AuthVisualComponent } from './auth-visual/auth-visual.component';
 
-/** Frame for the signed-out screens: header, story animation and the form card. */
+/** Frame for the signed-out screens: illustrated scene and the flowing form panel. */
 @Component({
   selector: 'app-auth-layout',
-  imports: [RouterOutlet, RouterLink, RouterLinkActive, BrandShowcaseComponent, BrandLogoComponent, LanguageSwitcherComponent],
+  imports: [FormsModule, Select, RouterOutlet, RouterLink, RouterLinkActive, AuthVisualComponent],
   templateUrl: './auth-layout.component.html',
   styleUrl: './auth-layout.component.scss',
 })
 export class AuthLayoutComponent {
   readonly i18n = inject(LanguageService);
   readonly t = this.i18n.t;
+
+  /** Each language is written in its own script, so neither is translated. */
+  readonly languages: LanguageOption[] = [
+    { value: 'gu', label: 'ગુજરાતી' },
+    { value: 'en', label: 'English' },
+  ];
 }
