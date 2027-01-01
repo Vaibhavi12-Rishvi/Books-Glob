@@ -109,6 +109,12 @@
 @keyframes fade-gu { from { opacity: 0.2; } }
 @keyframes fade-en { from { opacity: 0.2; } }
 
+/* Wider than the design: keep the card beside the artwork, and the language picker in the corner. */
+@media (min-width: bp.$bp-lg) and (min-aspect-ratio: 1672 / 941) {
+  .auth__main { margin: 0 0 0 calc((100vw + 445 * var(--u)) / 2); /* Centred between the artwork and the screen edge. */ }
+  .auth__lang { right: calc(802.5 * var(--u) - 50vw); }
+}
+
 /* Tablets and phones: the artwork becomes a header and the card overlaps it. */
 @include bp.respond-down(bp.$bp-lg - 1px) {
   .auth { --u: 0.9px; }

@@ -6,7 +6,7 @@
 
   <h3 class="bb-form__section"><span>1</span>{{ t().sectionAbout }}</h3>
 
-  <div class="signup__pair">
+  <div class="registration__pair">
     <div class="bb-form__field">
       <label class="bb-sr-only" for="fullName">{{ t().fullName }}</label>
       <div class="bb-input">
@@ -54,7 +54,7 @@
 
   <h3 class="bb-form__section"><span>2</span>{{ t().sectionPassword }}</h3>
 
-  <div class="signup__pair">
+  <div class="registration__pair">
     <div class="bb-form__field">
       <label class="bb-sr-only" for="signup-password">{{ t().password }}</label>
       <div class="bb-input">
@@ -82,19 +82,19 @@
 
   <h3 class="bb-form__section"><span>3</span>{{ t().sectionChoice }}</h3>
 
-  <fieldset class="signup__group">
+  <fieldset class="registration__group">
     <legend class="bb-form__label">{{ t().preferredLanguage }}</legend>
-    <div class="signup__choices">
-      <label class="bb-form__choice signup__choice"><input type="radio" formControlName="preferredLanguage" value="gu" /><span lang="gu">ગુજરાતી</span></label>
-      <label class="bb-form__choice signup__choice"><input type="radio" formControlName="preferredLanguage" value="en" /><span lang="en">English</span></label>
+    <div class="registration__choices">
+      <label class="bb-form__choice registration__choice"><input type="radio" formControlName="preferredLanguage" value="gu" /><span lang="gu">ગુજરાતી</span></label>
+      <label class="bb-form__choice registration__choice"><input type="radio" formControlName="preferredLanguage" value="en" /><span lang="en">English</span></label>
     </div>
   </fieldset>
 
-  <fieldset class="signup__group">
+  <fieldset class="registration__group">
     <legend class="bb-form__label">{{ t().intentQuestion }}</legend>
-    <div class="signup__choices">
+    <div class="registration__choices">
       @for (option of intents(); track option.value) {
-        <label class="bb-form__choice signup__choice">
+        <label class="bb-form__choice registration__choice">
           <input type="radio" formControlName="intent" [value]="option.value" />
           <i [class]="option.icon" aria-hidden="true"></i>
           <span>{{ option.label }}</span>
@@ -107,7 +107,7 @@
   </fieldset>
 
   <div class="bb-form__field">
-    <div class="signup__terms">
+    <div class="registration__terms">
       <label class="bb-form__check"><input type="checkbox" formControlName="acceptTerms" /><span>{{ t().agreePrefix }}</span></label>
       <button type="button" class="bb-form__link" (click)="legal.set('terms')">{{ t().terms }}</button>
       <span>{{ t().and }}</span>
@@ -123,7 +123,7 @@
 </form>
 
 <p-dialog
-  styleClass="signup__dialog"
+  styleClass="registration__dialog"
   [header]="legal() === 'privacy' ? t().privacy : t().terms"
   [visible]="!!legal()"
   [modal]="true"

@@ -6,22 +6,22 @@ import { Dialog } from 'primeng/dialog';
 import { InputText } from 'primeng/inputtext';
 import { Textarea } from 'primeng/textarea';
 import { finalize } from 'rxjs';
-import { AccountService } from '../../../core/services/account.service';
-import { LanguageService } from '../../../core/services/language.service';
-import { NotificationService } from '../../../core/services/notification.service';
-import { mobileValidator, passwordsMatchValidator } from '../../../core/utils/auth-validators.util';
-import { BookIntent, IntentOption, LegalDocument } from '../../../models/auth.model';
-import { Language } from '../../../models/language.model';
-import { PasswordInputComponent } from '../../../shared/components/password-input/password-input.component';
+import { AccountService } from '../../../../core/services/account.service';
+import { LanguageService } from '../../../../core/services/language.service';
+import { NotificationService } from '../../../../core/services/notification.service';
+import { mobileValidator, passwordsMatchValidator } from '../../../../core/utils/auth-validators.util';
+import { BookIntent, IntentOption, LegalDocument } from '../../../../models/auth.model';
+import { Language } from '../../../../models/language.model';
+import { PasswordInputComponent } from '../../../../shared/components/password-input/password-input.component';
 
 /** New parent registration. */
 @Component({
-  selector: 'app-signup',
+  selector: 'app-registration',
   imports: [ReactiveFormsModule, RouterLink, Button, Dialog, InputText, PasswordInputComponent, Textarea],
-  templateUrl: './signup.component.html',
-  styleUrl: './signup.component.scss',
+  templateUrl: './registration.component.html',
+  styleUrl: './registration.component.scss',
 })
-export class SignupComponent {
+export class RegistrationComponent {
   private readonly host = inject<ElementRef<HTMLElement>>(ElementRef);
   private readonly fb = inject(FormBuilder);
   private readonly account = inject(AccountService);

@@ -20,6 +20,7 @@ $particles: 18;
     top: calc((100dvh - max(100vw, 100dvh * 1672 / 941) * 941 / 1672) * 0.5);
   }
   &__picture { display: block; width: 100%; height: 100%; }
+  &__fill { display: none; }
   &__glow {
     position: absolute;
     left: 22%;
@@ -120,6 +121,24 @@ $particles: 18;
 @keyframes rise { 20%, 60% { opacity: 0.85; } to { opacity: 0; transform: translate(30px, -160px); } }
 @keyframes slide-in { from { opacity: 0; translate: -24px 0; } }
 @keyframes nudge { 50% { translate: 0 5px; } }
+
+/* Wider than the design: fit the height so nothing is cut off the top or bottom,
+   then stretch only the plain cream-and-waves side to fill the extra width. */
+@media (min-width: bp.$bp-lg) and (min-aspect-ratio: 1672 / 941) {
+  $split: 0.62; /* Share of the artwork that keeps its true proportions. */
+
+  .scene__art { width: calc(100dvh * 1672 / 941); left: 0; top: 0; }
+  .scene__picture { clip-path: inset(0 math.percentage(1 - $split) 0 0); }
+  .scene__fill {
+    display: block;
+    position: absolute;
+    top: 0;
+    right: 0;
+    left: calc(100dvh * 1672 / 941 * #{$split});
+    height: 100dvh;
+    background: url('/auth/scene.webp') right top / math.percentage(math.div(1, 1 - $split)) 100% no-repeat;
+  }
+}
 
 /* Tablets and phones: a header cut from the artwork, centred on the child. */
 @include bp.respond-down(bp.$bp-lg - 1px) {
