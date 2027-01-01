@@ -1,0 +1,17 @@
+[build]
+  command = "npm run build"
+  publish = "dist/angular-template/browser"
+
+[build.environment]
+  NODE_VERSION = "24"
+
+# Angular router: serve index.html for direct links such as /login
+[[redirects]]
+  from = "/*"
+  to = "/index.html"
+  status = 200
+
+[[headers]]
+  for = "/index.html"
+  [headers.values]
+    Cache-Control = "no-cache, no-store, must-revalidate"
