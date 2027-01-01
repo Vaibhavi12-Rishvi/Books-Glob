@@ -2,12 +2,12 @@ import { TestBed } from '@angular/core/testing';
 import { provideRouter } from '@angular/router';
 import { provideHttpClient } from '@angular/common/http';
 import { MessageService } from 'primeng/api';
-import { SignupComponent } from './signup.component';
+import { RegistrationComponent } from './registration.component';
 
-describe('Signup', () => {
+describe('Registration', () => {
   beforeEach(() => {
     TestBed.configureTestingModule({
-      imports: [SignupComponent],
+      imports: [RegistrationComponent],
       providers: [provideRouter([]), provideHttpClient(), MessageService],
     });
   });
@@ -25,13 +25,13 @@ describe('Signup', () => {
   };
 
   it('accepts a complete form', () => {
-    const cmp = TestBed.createComponent(SignupComponent).componentInstance;
+    const cmp = TestBed.createComponent(RegistrationComponent).componentInstance;
     cmp.form.setValue(valid);
     expect(cmp.form.valid).toBe(true);
   });
 
   it('rejects different passwords and unaccepted terms', () => {
-    const cmp = TestBed.createComponent(SignupComponent).componentInstance;
+    const cmp = TestBed.createComponent(RegistrationComponent).componentInstance;
     cmp.form.setValue({ ...valid, confirmPassword: 'other1234' });
     expect(cmp.form.hasError('mismatch')).toBe(true);
     cmp.form.setValue({ ...valid, acceptTerms: false });

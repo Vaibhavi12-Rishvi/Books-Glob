@@ -3,12 +3,14 @@ import { FormBuilder, ReactiveFormsModule, Validators } from '@angular/forms';
 import { Router, RouterLink } from '@angular/router';
 import { Button } from 'primeng/button';
 import { InputText } from 'primeng/inputtext';
-import { finalize } from 'rxjs';
+import { Observable, finalize } from 'rxjs';
+import { SOCIAL_PROVIDERS } from '../../../core/constants/social-providers.const';
 import { AccountService } from '../../../core/services/account.service';
 import { LanguageService } from '../../../core/services/language.service';
 import { NotificationService } from '../../../core/services/notification.service';
 import { identifierValidator, mobileValidator } from '../../../core/utils/auth-validators.util';
-import { LoginMethod, SocialProvider, SocialProviderOption } from '../../../models/auth.model';
+import { LoginMethod, SocialProvider } from '../../../models/auth.model';
+import { LoginResponse } from '../../../models/user.model';
 import { PasswordInputComponent } from '../../../shared/components/password-input/password-input.component';
 
 /** Parent sign-in, with either a password or a one-time code sent to the mobile. */
@@ -25,11 +27,7 @@ export class LoginComponent {
   private readonly notify = inject(NotificationService);
   readonly t = inject(LanguageService).t;
 
-  readonly providers: SocialProviderOption[] = [
-    { id: 'google', name: 'Google', icon: 'pi pi-google' },
-    { id: 'microsoft', name: 'Microsoft', icon: 'pi pi-microsoft' },
-    { id: 'apple', name: 'Apple', icon: 'pi pi-apple' },
-  ];
+  readonly providers = SOCIAL_PROVIDERS;
 
   readonly method = signal<LoginMethod>('password');
   readonly otpSent = signal(false);
@@ -63,14 +61,7 @@ export class LoginComponent {
       return;
     }
     const { identifier, password, remember } = this.form.getRawValue();
-    this.submitting.set(true);
-    this.account
-      .login({ identifier: identifier.trim(), password }, remember)
-      .pipe(finalize(() => this.submitting.set(false)))
-      .subscribe({
-        next: () => void this.router.navigate(['/dashboard']),
-        error: () => this.notify.error(this.t().loginFailed),
-      });
+    this.completeSignIn(this.account.login({ identifier: identifier.trim(), password }, remember));
   }
 
   sendOtp(): void {
@@ -93,13 +84,15 @@ export class LoginComponent {
       this.otpForm.markAllAsTouched();
       return;
     }
+    this.completeSignIn(this.account.verifyOtp(this.otpForm.getRawValue()));
+  }
+
+  /** Shared by both methods: show progress, then open the dashboard or report the failure. */
+  private completeSignIn(request: Observable<LoginResponse>): void {
     this.submitting.set(true);
-    this.account
-      .verifyOtp(this.otpForm.getRawValue())
-      .pipe(finalize(() => this.submitting.set(false)))
-      .subscribe({
-        next: () => void this.router.navigate(['/dashboard']),
-        error: () => this.notify.error(this.t().loginFailed),
-      });
+    request.pipe(finalize(() => this.submitting.set(false))).subscribe({
+      next: () => void this.router.navigate(['/dashboard']),
+      error: () => this.notify.error(this.t().loginFailed),
+    });
   }
 }

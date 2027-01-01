@@ -30,7 +30,7 @@ export const routes: Routes = [
         path: 'signup',
         title: 'titleSignup',
         loadComponent: () =>
-          import('./features/auth/signup/signup.component').then((m) => m.SignupComponent),
+          import('./features/auth/login/registration/registration.component').then((m) => m.RegistrationComponent),
       },
       {
         path: 'admin/login',
